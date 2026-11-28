@@ -1,0 +1,656 @@
+{
+  "tenant_slug": "cozinha-com-memoria",
+  "tenant_name": "Moinho",
+  "sources": [
+    "cardapio moinho 26.pdf",
+    "DRINKS MOINHO 2026 copiar.pdf"
+  ],
+  "beverage_price_source": "DRINKS MOINHO 2026 copiar.pdf",
+  "categories": [
+    "Para Começar",
+    "Executivo",
+    "Autoral",
+    "Arroz Caldoso",
+    "Para Compartilhar",
+    "Sobremesas",
+    "Drinks",
+    "Cervejas e Chopp",
+    "Sucos Naturais",
+    "Refrigerantes",
+    "Outras Bebidas",
+    "Vinhos",
+    "Destilados"
+  ],
+  "products": [
+    {
+      "name": "Panelinha de Camarão",
+      "category": "Para Começar",
+      "price_cents": 4500,
+      "description": "Camarões grelhados, tomates confitados no azeite, azeitonas e ervas. Acompanha tiras de massa pão e mini porção de molho pomodoro.",
+      "photo": "1ltxJiSgLWonY4m1a4NeYF7haA_XAf6SR",
+      "source": "food:2",
+      "media_url": "/menus/moinho/panelinha-de-camarao.webp"
+    },
+    {
+      "name": "Porção de Pastelzinho",
+      "category": "Para Começar",
+      "price_cents": 2300,
+      "description": "3 pastéis fritos na hora. Escolha marguerita (tomate confitado, queijo e pesto) ou camarão cremoso.",
+      "modifiers": [
+        {
+          "group": "Recheio",
+          "options": [
+            {
+              "name": "Marguerita",
+              "price_cents": 0
+            },
+            {
+              "name": "Camarão cremoso",
+              "price_cents": 0
+            }
+          ]
+        }
+      ],
+      "source": "food:2"
+    },
+    {
+      "name": "Espetinho do Mar",
+      "category": "Para Começar",
+      "price_cents": 3290,
+      "description": "Camarão e polvo grelhados no espeto com molho de ervas frescas. Acompanha ceviche de caju e farofa crocante.",
+      "photo": "1FD96H5UDjDP0RB0c7v5qhBbM7q10m1zM",
+      "source": "food:2",
+      "media_url": "/menus/moinho/espetinho-do-mar.webp"
+    },
+    {
+      "name": "Panelinha de Costela Desfiada",
+      "category": "Para Começar",
+      "price_cents": 4500,
+      "description": "Costelinha bovina cozida por 4h, braseada e desfiada, com pão pita da casa, tomatinhos, azeitonas marinadas e chimichurri.",
+      "photo": "1KfkfI_qt88MpforH4cleSk19v2-5eDGC",
+      "source": "food:2",
+      "media_url": "/menus/moinho/panelinha-de-costela-desfiada.webp"
+    },
+    {
+      "name": "Porção de Massa Pão",
+      "category": "Para Começar",
+      "price_cents": 2600,
+      "description": "Massa pão com degustação dos molhos da casa: pomodoro, natas e galinhos.",
+      "dietary_tags": [
+        "vegetarian_option"
+      ],
+      "source": "food:2"
+    },
+    {
+      "name": "Caldinho de Feijoada",
+      "category": "Para Começar",
+      "price_cents": 2200,
+      "description": "Caldinho de feijoada bem caprichada.",
+      "source": "food:2"
+    },
+    {
+      "name": "Porção de Batata Frita",
+      "category": "Para Começar",
+      "price_cents": 2500,
+      "description": "Porção de 300g de batata frita crocante.",
+      "source": "food:2"
+    },
+    {
+      "name": "Salada Moinho",
+      "category": "Executivo",
+      "price_cents": 4390,
+      "description": "Folhas, tomates assados e cereja, manga, panko com castanha e molho da casa. Proteína opcional: camarão, frango ou filé, com purê. Consulte o valor da proteína.",
+      "dietary_tags": [
+        "lactose_free"
+      ],
+      "refresh_description": true,
+      "source": "food:3"
+    },
+    {
+      "name": "Bife Acebolado Flambado na Cachaça",
+      "category": "Executivo",
+      "price_cents": 4490,
+      "description": "Bife com cebolas flambadas na cachaça, arroz refogado, feijão preto, salada de folhas e farofa da casa.",
+      "dietary_tags": [
+        "gluten_free",
+        "lactose_free"
+      ],
+      "photo": "14TNJBDFPIPqD-YXOKax6L6lTBhZckyYB",
+      "source": "food:3",
+      "media_url": "/menus/moinho/bife-acebolado-flambado-na-cachaca.webp"
+    },
+    {
+      "name": "Moinho Kids",
+      "category": "Executivo",
+      "price_cents": 3990,
+      "description": "Franguinho empanado crocante, macarrão com molho e batata frita.",
+      "source": "food:3"
+    },
+    {
+      "name": "Parmegiana Moinho",
+      "category": "Executivo",
+      "price_cents": 4890,
+      "description": "Contra filé empanado com fettuccine grano duro e pomodoro artesanal, manjericão fresco e parmesão.",
+      "featured": true,
+      "photo": "1AaGyncwS64K5PSTRrqsO0U9FR7Ai0Ja8",
+      "modifiers": [
+        {
+          "group": "Turbine sua parmegiana",
+          "options": [
+            {
+              "name": "Batata frita",
+              "price_cents": 1000
+            }
+          ]
+        }
+      ],
+      "source": "food:3",
+      "media_url": "/menus/moinho/parmegiana-moinho.webp"
+    },
+    {
+      "name": "Parmegiana Vegetariana",
+      "category": "Executivo",
+      "price_cents": 4690,
+      "description": "Abobrinha crocante com fettuccine grano duro e pomodoro artesanal, finalizada com manjericão fresco e parmesão.",
+      "dietary_tags": [
+        "vegetarian_option"
+      ],
+      "source": "food:3"
+    },
+    {
+      "name": "Escondidinho de Carne de Sol",
+      "category": "Executivo",
+      "price_cents": 4490,
+      "description": "Creme de batata com carne de sol gratinado com queijo e macaxeira palha. Acompanha salada fresca e feijão verde.",
+      "source": "food:3"
+    },
+    {
+      "name": "Feijoada Tradicional",
+      "category": "Executivo",
+      "price_cents": 4490,
+      "description": "Feijoada com calabresa, bacon, carne de sol e costelinha de porco. Arroz branco, farofa e tartar de banana. Disponível às sextas, sábados e domingos.",
+      "refresh_description": true,
+      "source": "food:3"
+    },
+    {
+      "name": "Alagamar",
+      "category": "Autoral",
+      "price_cents": 6490,
+      "description": "Camarões grandes com fettuccine ao pomodoro artesanal, azeitonas pretas, parmesão e manjericão fresco.",
+      "featured": true,
+      "dietary_tags": [
+        "lactose_free"
+      ],
+      "source": "food:4"
+    },
+    {
+      "name": "Soledade",
+      "category": "Autoral",
+      "price_cents": 6490,
+      "description": "Camarão flambado na cachaça com molho de natas, fettuccine, tomates confitados e pesto de manjericão. Versão vegetariana disponível.",
+      "dietary_tags": [
+        "vegetarian_option"
+      ],
+      "source": "food:4"
+    },
+    {
+      "name": "Galinhos",
+      "category": "Autoral",
+      "price_cents": 6490,
+      "description": "Camarão com creme de jerimum e manga, arroz branco puxado no alho, pesto de coentro e salada de folhas refrescante.",
+      "dietary_tags": [
+        "gluten_free",
+        "lactose_free"
+      ],
+      "source": "food:4"
+    },
+    {
+      "name": "Porto do Mangue",
+      "category": "Autoral",
+      "price_cents": 6890,
+      "description": "Peixe fresco grelhado com arroz cremoso de camarão, tomates confitados, molho de ervas frescas e salada de folhas.",
+      "featured": true,
+      "photo": "1zp75-0AfQArZ-dmxHBgOKeLiQwFSr1HG",
+      "source": "food:4",
+      "media_url": "/menus/moinho/porto-do-mangue.webp"
+    },
+    {
+      "name": "Grossos",
+      "category": "Autoral",
+      "price_cents": 5790,
+      "description": "Contra filé grelhado com chimichurri e sal de parrilla. Baião de dois cremoso gratinado com feijão verde e farofa crocante.",
+      "featured": true,
+      "photo": "1JTEe8cuU8pv3RIk2jr2ekXpiTKJamH-i",
+      "source": "food:4",
+      "media_url": "/menus/moinho/grossos.webp"
+    },
+    {
+      "name": "Dunas do Rosado",
+      "category": "Autoral",
+      "price_cents": 5790,
+      "description": "Contra filé grelhado na manteiga da terra, arroz de leite, vinagrete, pirão de queijo e feijão verde.",
+      "source": "food:4"
+    },
+    {
+      "name": "Soledade Vegetariano",
+      "category": "Autoral",
+      "price_cents": 4500,
+      "description": "Fettuccine ao molho de natas com tomates confitados, chimichurri fresco e queijo parmesão.",
+      "dietary_tags": [
+        "vegetarian_option"
+      ],
+      "source": "food:4"
+    },
+    {
+      "name": "Ponta do Mel",
+      "category": "Arroz Caldoso",
+      "price_cents": 6890,
+      "description": "Camarões empanados, arroz cremoso de jerimum ao vinho tinto com bacon crocante, farofa de castanha e pesto de salsinha.",
+      "featured": true,
+      "dietary_tags": [
+        "lactose_free"
+      ],
+      "photo": "1VEKgHaGWDZa5Qebl4RR-R8-emE7G4aNV",
+      "source": "food:5",
+      "media_url": "/menus/moinho/ponta-do-mel.webp"
+    },
+    {
+      "name": "Areia Branca",
+      "category": "Arroz Caldoso",
+      "price_cents": 6890,
+      "description": "Arroz cremoso de natas ao vinho branco, camarões salteados com tomate confit, azeitonas pretas marinadas e pesto de manjericão.",
+      "photo": "1E_XMfKry2VZrEfKpu6LNQ0bk9Z9r7wvU",
+      "source": "food:5",
+      "media_url": "/menus/moinho/areia-branca.webp"
+    },
+    {
+      "name": "Diogo Lopes",
+      "category": "Para Compartilhar",
+      "price_cents": 18200,
+      "description": "Arroz caldoso de polvo e camarão, com tentáculos grelhados e finalizados na manteiga de ervas. Serve de 2 a 3 pessoas.",
+      "featured": true,
+      "dietary_tags": [
+        "lactose_free"
+      ],
+      "photo": "1RFUfzfrC3o1REC3LhMn46-ITai12zITn",
+      "source": "food:5",
+      "media_url": "/menus/moinho/diogo-lopes.webp"
+    },
+    {
+      "name": "Touros",
+      "category": "Para Compartilhar",
+      "price_cents": 16200,
+      "description": "Arroz de costela desfiada com caldo de costela apurado, picles de cebola roxa e farofa de banana. Serve de 2 a 3 pessoas.",
+      "featured": true,
+      "dietary_tags": [
+        "gluten_free",
+        "lactose_free"
+      ],
+      "source": "food:5"
+    },
+    {
+      "name": "Moqueca de Peixe",
+      "category": "Para Compartilhar",
+      "price_cents": 17200,
+      "description": "Moqueca de peixe com arroz branco, pirão de peixe e tartar de banana. Serve de 2 a 3 pessoas.",
+      "dietary_tags": [
+        "lactose_free"
+      ],
+      "source": "food:5"
+    },
+    {
+      "name": "Cartola Potiguar",
+      "category": "Sobremesas",
+      "price_cents": 2500,
+      "description": "Bananas caramelizadas com brigadeiro cremoso e queijo derretido, finalizadas com canela. Bem servida.",
+      "source": "food:6"
+    },
+    {
+      "name": "Pudim Clássico",
+      "category": "Sobremesas",
+      "price_cents": 1500,
+      "description": "Pudim lisinho e cremoso de receita típica portuguesa que atravessou gerações.",
+      "photo": "1Grfze3eQ5kxtQ5X_2sd3NTviAQ_BQUcu",
+      "source": "food:6",
+      "media_url": "/menus/moinho/pudim-classico.webp"
+    },
+    {
+      "name": "Brazuca Sour",
+      "category": "Drinks",
+      "price_cents": 2600,
+      "description": "Xarope artesanal de manga com maracujá e limão siciliano, infusão de capim-santo com limão e espuma cremosa de gengibre.",
+      "source": "drinks:2"
+    },
+    {
+      "name": "Caipirinha Brincante",
+      "category": "Drinks",
+      "price_cents": 1700,
+      "description": "Caipirinha de dois limões: tahiti e siciliano.",
+      "photo": "169fAvybPGlnJjvsPmDF0OjatnAjuAG9D",
+      "source": "drinks:3",
+      "media_url": "/menus/moinho/caipirinha-brincante.webp"
+    },
+    {
+      "name": "Caipiroska Brincante",
+      "category": "Drinks",
+      "price_cents": 2200,
+      "description": null,
+      "source": "drinks:3"
+    },
+    {
+      "name": "Maré de Desejo",
+      "category": "Drinks",
+      "price_cents": 2500,
+      "description": "Drink em camadas com geleia de mangaba e cachaça, vinho tinto e espuma de coco e gengibre.",
+      "photo": "12JUQUc2IsPTk8bFSuBGlMcPFIpgUO8WA",
+      "source": "drinks:4",
+      "media_url": "/menus/moinho/mare-de-desejo.webp"
+    },
+    {
+      "name": "La Karol G",
+      "category": "Drinks",
+      "price_cents": 2500,
+      "description": "Geleia de cupuaçu com vodka, licor de laranja, água com gás e limão siciliano.",
+      "photo": "1d8F31skXkVsPUL3bGwzy233zkif_Dqf7",
+      "source": "drinks:4",
+      "media_url": "/menus/moinho/la-karol-g.webp"
+    },
+    {
+      "name": "Moskow Moi",
+      "category": "Drinks",
+      "price_cents": 2500,
+      "description": "Vodka com xarope de gengibre e sumo de limão, finalizado com espuma cremosa de coco e gengibre. Versão sem álcool disponível.",
+      "dietary_tags": [
+        "alcohol_free_option"
+      ],
+      "photo": "1sPCTvJ45zhx0FhjoMn6HGnSIU5p8zYfY",
+      "source": "drinks:5",
+      "media_url": "/menus/moinho/moskow-moi.webp"
+    },
+    {
+      "name": "Gin a la Shakira",
+      "category": "Drinks",
+      "price_cents": 2600,
+      "description": "Gin com geleia artesanal de morango e limão siciliano.",
+      "photo": "1UJx3G8FncBPcUFnnLlEsa6qvZ_fRE6Up",
+      "source": "drinks:5",
+      "media_url": "/menus/moinho/gin-a-la-shakira.webp"
+    },
+    {
+      "name": "Tropicalete",
+      "category": "Drinks",
+      "price_cents": 2600,
+      "description": "Caju com limão siciliano e coentro, finalizado com rapadura.",
+      "photo": "1KUbkm2F7J8EsMg-E4fjCxipI-qwwCHdn",
+      "source": "drinks:6",
+      "media_url": "/menus/moinho/tropicalete.webp"
+    },
+    {
+      "name": "Dona da Lancha",
+      "category": "Drinks",
+      "price_cents": 2700,
+      "description": "Whisky com gomos de tangerina macerados, limão siciliano e maracujá.",
+      "photo": "1DPrJkfxaA7NevN_IticWpqSaS21yQEn1",
+      "source": "drinks:6",
+      "media_url": "/menus/moinho/dona-da-lancha.webp"
+    },
+    {
+      "name": "Cajuína de Mé",
+      "category": "Drinks",
+      "price_cents": 2300,
+      "description": "Caipiroska de caju com limão tahiti, doce e cítrica, bem potiguar.",
+      "photo": "1sCy9MS9ZPpmqrBwhpqEpwR77P45Mg9VS",
+      "source": "drinks:7",
+      "media_url": "/menus/moinho/cajuina-de-me.webp"
+    },
+    {
+      "name": "Aperol Spritz",
+      "category": "Drinks",
+      "price_cents": 2900,
+      "description": "Aperol, espumante e água com gás, finalizado com fatias de laranja-bahia.",
+      "source": "drinks:7"
+    },
+    {
+      "name": "Seguro Ela",
+      "category": "Drinks",
+      "price_cents": 2300,
+      "description": "Caipirinha de limão com seriguela. Conforme a estação, a fruta pode ser substituída por cajá.",
+      "source": "drinks:8"
+    },
+    {
+      "name": "Pink Lemonade",
+      "category": "Drinks",
+      "price_cents": 1500,
+      "description": "Soda sem álcool com sumo de limão siciliano, xarope artesanal de morango e água com gás.",
+      "dietary_tags": [
+        "alcohol_free"
+      ],
+      "source": "drinks:8"
+    },
+    {
+      "name": "Chopp Artesanal Puro Malte",
+      "category": "Cervejas e Chopp",
+      "price_cents": 1390,
+      "description": "Chopp artesanal puro malte, 340 ml. Consulte a disponibilidade.",
+      "source": "drinks:3;food:6"
+    },
+    {
+      "name": "Heineken 600 ml",
+      "category": "Cervejas e Chopp",
+      "price_cents": 1800,
+      "description": "Garrafa de 600 ml. Consulte a disponibilidade.",
+      "source": "drinks:9"
+    },
+    {
+      "name": "Amstel 600 ml",
+      "category": "Cervejas e Chopp",
+      "price_cents": 1400,
+      "description": "Garrafa de 600 ml. Consulte a disponibilidade.",
+      "source": "drinks:9"
+    },
+    {
+      "name": "Praya Long Neck",
+      "category": "Cervejas e Chopp",
+      "price_cents": 1300,
+      "description": "Cerveja long neck. Consulte a disponibilidade.",
+      "dietary_tags": [
+        "gluten_free"
+      ],
+      "source": "drinks:9"
+    },
+    {
+      "name": "Stella Artois Pure Gold Long Neck",
+      "category": "Cervejas e Chopp",
+      "price_cents": 1300,
+      "description": "Cerveja long neck. Consulte a disponibilidade.",
+      "dietary_tags": [
+        "gluten_free"
+      ],
+      "source": "drinks:9"
+    },
+    {
+      "name": "Heineken Zero Long Neck",
+      "category": "Cervejas e Chopp",
+      "price_cents": 1300,
+      "description": "Cerveja sem álcool long neck. Consulte a disponibilidade.",
+      "dietary_tags": [
+        "alcohol_free"
+      ],
+      "source": "drinks:9"
+    },
+    {
+      "name": "Corona Zero Long Neck",
+      "category": "Cervejas e Chopp",
+      "price_cents": 1300,
+      "description": "Cerveja sem álcool long neck. Consulte a disponibilidade.",
+      "dietary_tags": [
+        "alcohol_free"
+      ],
+      "source": "drinks:9"
+    },
+    {
+      "name": "Heineken Long Neck",
+      "category": "Cervejas e Chopp",
+      "price_cents": 1300,
+      "description": "Heineken long neck. Consulte a disponibilidade.",
+      "source": "food:6"
+    },
+    {
+      "name": "Suco de Acerola com Gengibre e Limão",
+      "category": "Sucos Naturais",
+      "price_cents": 1290,
+      "description": "Suco natural de acerola com gengibre e limão.",
+      "source": "drinks:10"
+    },
+    {
+      "name": "Suco de Laranja",
+      "category": "Sucos Naturais",
+      "price_cents": 1290,
+      "description": "Suco natural de laranja.",
+      "source": "drinks:10"
+    },
+    {
+      "name": "Suco de Morango com Tangerina",
+      "category": "Sucos Naturais",
+      "price_cents": 1290,
+      "description": "Suco natural de morango com tangerina.",
+      "source": "drinks:10"
+    },
+    {
+      "name": "Suco de Morango com Laranja Especial",
+      "category": "Sucos Naturais",
+      "price_cents": 1890,
+      "description": "Suco natural de morango com laranja especial.",
+      "source": "drinks:10"
+    },
+    {
+      "name": "Jarra de Suco",
+      "category": "Sucos Naturais",
+      "price_cents": 3990,
+      "description": "Jarra de suco. Consulte os sabores disponíveis.",
+      "source": "drinks:10"
+    },
+    {
+      "name": "Coca-Cola",
+      "category": "Refrigerantes",
+      "price_cents": 800,
+      "description": "Refrigerante em lata.",
+      "source": "drinks:10"
+    },
+    {
+      "name": "Coca Zero",
+      "category": "Refrigerantes",
+      "price_cents": 800,
+      "description": "Refrigerante em lata.",
+      "source": "drinks:10"
+    },
+    {
+      "name": "Guaraná",
+      "category": "Refrigerantes",
+      "price_cents": 800,
+      "description": "Refrigerante em lata.",
+      "source": "drinks:10"
+    },
+    {
+      "name": "Guaraná Zero",
+      "category": "Refrigerantes",
+      "price_cents": 800,
+      "description": "Refrigerante em lata.",
+      "source": "drinks:10"
+    },
+    {
+      "name": "Fys",
+      "category": "Refrigerantes",
+      "price_cents": 800,
+      "description": "Refrigerante Fys. Sabores limão siciliano ou laranja-bahia.",
+      "modifiers": [
+        {
+          "group": "Sabor",
+          "options": [
+            {
+              "name": "Limão siciliano",
+              "price_cents": 0
+            },
+            {
+              "name": "Laranja-bahia",
+              "price_cents": 0
+            }
+          ]
+        }
+      ],
+      "source": "drinks:10"
+    },
+    {
+      "name": "Café Coado na Mesa",
+      "category": "Outras Bebidas",
+      "price_cents": 800,
+      "description": null,
+      "source": "drinks:10"
+    },
+    {
+      "name": "Água sem Gás",
+      "category": "Outras Bebidas",
+      "price_cents": 400,
+      "description": null,
+      "source": "drinks:10"
+    },
+    {
+      "name": "Água com Gás",
+      "category": "Outras Bebidas",
+      "price_cents": 600,
+      "description": null,
+      "source": "drinks:10"
+    },
+    {
+      "name": "Taça de Vinho Tinto",
+      "category": "Vinhos",
+      "price_cents": 2500,
+      "description": "Consulte os rótulos e a disponibilidade.",
+      "source": "drinks:11"
+    },
+    {
+      "name": "Taça de Vinho Branco",
+      "category": "Vinhos",
+      "price_cents": 2300,
+      "description": "Consulte os rótulos e a disponibilidade.",
+      "source": "drinks:11"
+    },
+    {
+      "name": "Dose de Whisky",
+      "category": "Destilados",
+      "price_cents": 1800,
+      "description": null,
+      "source": "food:6"
+    },
+    {
+      "name": "Dose de Vodka",
+      "category": "Destilados",
+      "price_cents": 1200,
+      "description": null,
+      "source": "food:6"
+    },
+    {
+      "name": "Cachaça Prata",
+      "category": "Destilados",
+      "price_cents": 1000,
+      "description": null,
+      "source": "food:6"
+    },
+    {
+      "name": "Cachaça Especial",
+      "category": "Destilados",
+      "price_cents": 1300,
+      "description": null,
+      "source": "food:6"
+    }
+  ],
+  "not_imported_without_price": [
+    "Garrafa de vinho: consultar rótulos e valores",
+    "Cerveja de garrafa sem rótulo especificado: consultar rótulos e valores"
+  ],
+  "notes": [
+    "Os selos são transcritos das marcações explícitas dos PDFs; não são inferidos dos ingredientes.",
+    "Preservar fotos e registros existentes. A foto mais recente foi escolhida quando havia duas de Ponta do Mel.",
+    "Bebidas repetidas usam os preços da carta de drinks, conforme orientação do usuário."
+  ]
+}

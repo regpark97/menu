@@ -74,6 +74,7 @@ export type Database = {
       };
       products: {
         Row: {
+          dietary_tags?: string[];
           category_id: string | null;
           description: string | null;
           id: string;
@@ -93,6 +94,7 @@ export type Database = {
           tenant_id: string;
         };
         Insert: {
+          dietary_tags?: string[];
           category_id?: string | null;
           description?: string | null;
           id?: string;
@@ -112,6 +114,7 @@ export type Database = {
           tenant_id: string;
         };
         Update: {
+          dietary_tags?: string[];
           category_id?: string | null;
           description?: string | null;
           id?: string;
@@ -399,6 +402,7 @@ export type Database = {
       };
       public_menu_products: {
         Row: {
+          dietary_tags?: string[];
           id: string;
           tenant_id: string;
           category_id: string | null;

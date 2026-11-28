@@ -69,6 +69,8 @@ import {
   type ModifierGroup,
 } from "@/lib/format";
 import { ModifiersEditor } from "@/components/ModifiersEditor";
+import { DietaryTagsEditor } from "@/components/DietaryTagsEditor";
+import { parseDietaryTags, type DietaryTag } from "@/lib/dietary-tags";
 import { ProductGalleryEditor } from "@/components/ProductGalleryEditor";
 import { uploadMedia } from "@/lib/media";
 import { cropImage } from "@/lib/image-crop";
@@ -549,6 +551,7 @@ export function NewProductDialog({
   const [price, setPrice] = useState(0);
   const [desc, setDesc] = useState("");
   const [mods, setMods] = useState<ModifierGroup[]>([]);
+  const [dietaryTags, setDietaryTags] = useState<DietaryTag[]>([]);
   const [saving, setSaving] = useState(false);
   const [creatingCategory, setCreatingCategory] = useState(false);
   const [newCategory, setNewCategory] = useState("");
@@ -560,6 +563,7 @@ export function NewProductDialog({
       setPrice(0);
       setDesc("");
       setMods([]);
+      setDietaryTags([]);
       setCreatingCategory(categories.length === 0 && !initialCategoryId);
       setNewCategory("");
     }
@@ -608,6 +612,7 @@ export function NewProductDialog({
       media_url: null,
       media_type: "image",
       modifiers: cleanModifiers(mods),
+      ...(dietaryTags.length ? { dietary_tags: dietaryTags } : {}),
       is_available: true,
       is_featured: false,
       sort_order: nextSortOrder,
@@ -755,6 +760,7 @@ export function NewProductDialog({
 
         <div className="mt-1">
           <ModifiersEditor value={mods} onChange={setMods} />
+          <DietaryTagsEditor value={dietaryTags} onChange={setDietaryTags} />
         </div>
 
         <DialogFooter>
@@ -784,6 +790,10 @@ function ProductRow({
   const [price, setPrice] = useState(product.price_cents);
   const [desc, setDesc] = useState(product.description ?? "");
   const [mods, setMods] = useState<ModifierGroup[]>(() => parseModifiers(product.modifiers));
+  const [dietaryTags, setDietaryTags] = useState<DietaryTag[]>(() => parseDietaryTags(product.dietary_tags));
+  useEffect(() => {
+    setDietaryTags(parseDietaryTags(product.dietary_tags));
+  }, [product.dietary_tags]);
   useEffect(() => {
     setAvailable(product.is_available);
   }, [product.is_available]);
@@ -818,6 +828,9 @@ function ProductRow({
         price_cents: price,
         description: desc,
         modifiers: cleanModifiers(mods),
+        ...(product.dietary_tags !== undefined || dietaryTags.length
+          ? { dietary_tags: dietaryTags }
+          : {}),
       })
       .eq("id", product.id);
     if (error) return toast.error(error.message);
@@ -829,6 +842,7 @@ function ProductRow({
     name !== product.name ||
     price !== product.price_cents ||
     desc !== (product.description ?? "") ||
+    JSON.stringify(dietaryTags) !== JSON.stringify(parseDietaryTags(product.dietary_tags)) ||
     JSON.stringify(cleanModifiers(mods)) !== JSON.stringify(parseModifiers(product.modifiers));
   return (
     <article
@@ -932,6 +946,8 @@ function ProductRow({
         </div>
       </div>
       <ModifiersEditor value={mods} onChange={setMods} />
+
+      <DietaryTagsEditor value={dietaryTags} onChange={setDietaryTags} />
 
       <ProductGalleryEditor product={product} onChange={onChange} />
 

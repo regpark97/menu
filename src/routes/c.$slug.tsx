@@ -44,6 +44,7 @@ import { initTelemetry, track } from "@/lib/telemetry";
 import { LanguageSelector } from "@/components/LanguageSelector";
 import { MenuGate } from "@/components/MenuGate";
 import { RestaurantBackdrop } from "@/components/RestaurantBackdrop";
+import { ProductDietaryBadges } from "@/components/ProductDietaryBadges";
 import { needsMenuGate } from "@/lib/menu-gate";
 import {
   MenuLanguageProvider,
@@ -627,6 +628,7 @@ function ProductCard({
             </span>
           )}
           <h2 className="mt-1 text-4xl leading-[1.05]">{text(product.name)}</h2>
+          <ProductDietaryBadges tags={product.dietary_tags} locale={locale} />
           {product.description && (
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               {text(product.description)}
