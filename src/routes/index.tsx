@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
   Smartphone, Zap, ShieldCheck, Wifi, Star, ChevronDown,
-  ImageIcon, Heart, BadgeCheck, Search, Sun, Moon, Hand,
+  ImageIcon, Heart, BadgeCheck, Search, Sun, Moon, Pointer,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { landingFeed, type LpDemoCard } from "@/lib/landing-demo";
@@ -272,7 +272,11 @@ function PhoneMockup() {
     <div className="blp-phone-wrap">
       <div className="blp-phone">
         <div className="blp-swipe-hint" aria-hidden="true">
-          <Hand size={32} strokeWidth={1.7} />
+          <div className="blp-swipe-gesture">
+            <span className="blp-swipe-trail" />
+            <Pointer size={44} strokeWidth={1.8} />
+          </div>
+          <span className="blp-swipe-label">Arraste para cima</span>
         </div>
         <div className="blp-topbar">
           {cats.map((c) => (

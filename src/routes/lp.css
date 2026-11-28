@@ -225,29 +225,48 @@
 }
 .bupin-lp .blp-topbar span.on { background: var(--blp-accent); color: var(--blp-accent-ink); font-weight: 600; }
 
-/* Três gestos de swipe seguidos de uma pausa, convidando a explorar o feed. */
+/* O dedo sobe pelo vídeo para indicar que há mais pratos no feed. */
 .bupin-lp .blp-swipe-hint {
-  position: absolute; left: 50%; bottom: 154px; z-index: 5;
-  width: 48px; height: 48px; border-radius: 50%;
-  display: grid; place-items: center; pointer-events: none;
-  color: var(--blp-accent); background: rgba(58,31,19,.82);
-  border: 1px solid rgba(246,199,154,.35);
-  box-shadow: 0 6px 24px rgba(0,0,0,.22);
-  animation: blp-swipe-hint 11s ease-in-out infinite;
+  position: absolute; left: 50%; bottom: 310px; z-index: 5;
+  width: 160px; height: 172px;
+  display: flex; align-items: center; justify-content: flex-end; flex-direction: column;
+  transform: translateX(-50%); pointer-events: none;
+  color: #f6c79a;
+}
+.bupin-lp .blp-swipe-gesture {
+  position: absolute; top: 0; left: 50%; width: 48px; height: 132px;
+  transform: translateX(-50%);
+}
+.bupin-lp .blp-swipe-trail {
+  position: absolute; top: 10px; left: 50%; width: 2px; height: 96px;
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom, rgba(246,199,154,.9), transparent);
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,.8));
+}
+.bupin-lp .blp-swipe-trail::before {
+  content: ""; position: absolute; top: 0; left: -4px;
+  width: 10px; height: 10px;
+  border-top: 2px solid currentColor; border-right: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+.bupin-lp .blp-swipe-gesture svg {
+  position: absolute; top: 88px; left: 50%;
+  fill: rgba(58,31,19,.9);
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,.65));
+  transform: translateX(-50%);
+  animation: blp-swipe-hint 3.8s ease-in-out infinite;
+}
+.bupin-lp .blp-swipe-label {
+  border: 1px solid rgba(246,199,154,.4); border-radius: 999px;
+  padding: 6px 12px; background: rgba(58,31,19,.88);
+  color: #fff3e6; font-size: 11px; font-weight: 600; white-space: nowrap;
+  box-shadow: 0 3px 12px rgba(0,0,0,.25);
 }
 @keyframes blp-swipe-hint {
-  0%, 5% { opacity: 0; transform: translate(-50%, 50px); }
-  8% { opacity: .95; }
-  24% { opacity: .95; transform: translate(-50%, -38px); }
-  27% { opacity: 0; transform: translate(-50%, -38px); }
-  28% { opacity: 0; transform: translate(-50%, 50px); }
-  31% { opacity: .95; }
-  47% { opacity: .95; transform: translate(-50%, -38px); }
-  50% { opacity: 0; transform: translate(-50%, -38px); }
-  51% { opacity: 0; transform: translate(-50%, 50px); }
-  54% { opacity: .95; }
-  70% { opacity: .95; transform: translate(-50%, -38px); }
-  73%, 100% { opacity: 0; transform: translate(-50%, -38px); }
+  0%, 8% { opacity: 0; transform: translate(-50%, 12px) scale(.92); }
+  18%, 25% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  62% { opacity: 1; transform: translate(-50%, -96px) scale(1); }
+  74%, 100% { opacity: 0; transform: translate(-50%, -96px) scale(1); }
 }
 
 /* ---------- marquee ---------- */
@@ -581,7 +600,7 @@
   .bupin-lp .blp-card .blp-name { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bupin-lp .blp-swipe-hint {
+  .bupin-lp .blp-swipe-gesture svg {
     animation: none;
     opacity: 1;
     transform: translate(-50%, 0);
