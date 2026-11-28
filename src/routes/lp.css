@@ -581,7 +581,11 @@
   .bupin-lp .blp-card .blp-name { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bupin-lp .blp-swipe-hint { display: none; }
+  .bupin-lp .blp-swipe-hint {
+    animation: none;
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
   .bupin-lp .blp-marquee-track, .bupin-lp .blp-heart, .bupin-lp .blp-eyebrow .dot { animation: none; }
   .bupin-lp .reveal { opacity: 1; transform: none; transition: none; }
 }
