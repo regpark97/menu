@@ -10,16 +10,10 @@
     "Para Começar",
     "Executivo",
     "Autoral",
-    "Arroz Caldoso",
     "Para Compartilhar",
     "Sobremesas",
     "Drinks",
-    "Cervejas e Chopp",
-    "Sucos Naturais",
-    "Refrigerantes",
-    "Outras Bebidas",
-    "Vinhos",
-    "Destilados"
+    "Bebidas"
   ],
   "products": [
     {
@@ -243,7 +237,7 @@
     },
     {
       "name": "Ponta do Mel",
-      "category": "Arroz Caldoso",
+      "category": "Autoral",
       "price_cents": 6890,
       "description": "Camarões empanados, arroz cremoso de jerimum ao vinho tinto com bacon crocante, farofa de castanha e pesto de salsinha.",
       "featured": true,
@@ -256,7 +250,7 @@
     },
     {
       "name": "Areia Branca",
-      "category": "Arroz Caldoso",
+      "category": "Autoral",
       "price_cents": 6890,
       "description": "Arroz cremoso de natas ao vinho branco, camarões salteados com tomate confit, azeitonas pretas marinadas e pesto de manjericão.",
       "photo": "1E_XMfKry2VZrEfKpu6LNQ0bk9Z9r7wvU",
@@ -429,28 +423,28 @@
     },
     {
       "name": "Chopp Artesanal Puro Malte",
-      "category": "Cervejas e Chopp",
+      "category": "Bebidas",
       "price_cents": 1390,
       "description": "Chopp artesanal puro malte, 340 ml. Consulte a disponibilidade.",
       "source": "drinks:3;food:6"
     },
     {
       "name": "Heineken 600 ml",
-      "category": "Cervejas e Chopp",
+      "category": "Bebidas",
       "price_cents": 1800,
       "description": "Garrafa de 600 ml. Consulte a disponibilidade.",
       "source": "drinks:9"
     },
     {
       "name": "Amstel 600 ml",
-      "category": "Cervejas e Chopp",
+      "category": "Bebidas",
       "price_cents": 1400,
       "description": "Garrafa de 600 ml. Consulte a disponibilidade.",
       "source": "drinks:9"
     },
     {
       "name": "Praya Long Neck",
-      "category": "Cervejas e Chopp",
+      "category": "Bebidas",
       "price_cents": 1300,
       "description": "Cerveja long neck. Consulte a disponibilidade.",
       "dietary_tags": [
@@ -460,7 +454,7 @@
     },
     {
       "name": "Stella Artois Pure Gold Long Neck",
-      "category": "Cervejas e Chopp",
+      "category": "Bebidas",
       "price_cents": 1300,
       "description": "Cerveja long neck. Consulte a disponibilidade.",
       "dietary_tags": [
@@ -470,7 +464,7 @@
     },
     {
       "name": "Heineken Zero Long Neck",
-      "category": "Cervejas e Chopp",
+      "category": "Bebidas",
       "price_cents": 1300,
       "description": "Cerveja sem álcool long neck. Consulte a disponibilidade.",
       "dietary_tags": [
@@ -480,7 +474,7 @@
     },
     {
       "name": "Corona Zero Long Neck",
-      "category": "Cervejas e Chopp",
+      "category": "Bebidas",
       "price_cents": 1300,
       "description": "Cerveja sem álcool long neck. Consulte a disponibilidade.",
       "dietary_tags": [
@@ -490,77 +484,77 @@
     },
     {
       "name": "Heineken Long Neck",
-      "category": "Cervejas e Chopp",
+      "category": "Bebidas",
       "price_cents": 1300,
       "description": "Heineken long neck. Consulte a disponibilidade.",
       "source": "food:6"
     },
     {
       "name": "Suco de Acerola com Gengibre e Limão",
-      "category": "Sucos Naturais",
+      "category": "Bebidas",
       "price_cents": 1290,
       "description": "Suco natural de acerola com gengibre e limão.",
       "source": "drinks:10"
     },
     {
       "name": "Suco de Laranja",
-      "category": "Sucos Naturais",
+      "category": "Bebidas",
       "price_cents": 1290,
       "description": "Suco natural de laranja.",
       "source": "drinks:10"
     },
     {
       "name": "Suco de Morango com Tangerina",
-      "category": "Sucos Naturais",
+      "category": "Bebidas",
       "price_cents": 1290,
       "description": "Suco natural de morango com tangerina.",
       "source": "drinks:10"
     },
     {
       "name": "Suco de Morango com Laranja Especial",
-      "category": "Sucos Naturais",
+      "category": "Bebidas",
       "price_cents": 1890,
       "description": "Suco natural de morango com laranja especial.",
       "source": "drinks:10"
     },
     {
       "name": "Jarra de Suco",
-      "category": "Sucos Naturais",
+      "category": "Bebidas",
       "price_cents": 3990,
       "description": "Jarra de suco. Consulte os sabores disponíveis.",
       "source": "drinks:10"
     },
     {
       "name": "Coca-Cola",
-      "category": "Refrigerantes",
+      "category": "Bebidas",
       "price_cents": 800,
       "description": "Refrigerante em lata.",
       "source": "drinks:10"
     },
     {
       "name": "Coca Zero",
-      "category": "Refrigerantes",
+      "category": "Bebidas",
       "price_cents": 800,
       "description": "Refrigerante em lata.",
       "source": "drinks:10"
     },
     {
       "name": "Guaraná",
-      "category": "Refrigerantes",
+      "category": "Bebidas",
       "price_cents": 800,
       "description": "Refrigerante em lata.",
       "source": "drinks:10"
     },
     {
       "name": "Guaraná Zero",
-      "category": "Refrigerantes",
+      "category": "Bebidas",
       "price_cents": 800,
       "description": "Refrigerante em lata.",
       "source": "drinks:10"
     },
     {
       "name": "Fys",
-      "category": "Refrigerantes",
+      "category": "Bebidas",
       "price_cents": 800,
       "description": "Refrigerante Fys. Sabores limão siciliano ou laranja-bahia.",
       "modifiers": [
@@ -582,63 +576,63 @@
     },
     {
       "name": "Café Coado na Mesa",
-      "category": "Outras Bebidas",
+      "category": "Bebidas",
       "price_cents": 800,
       "description": null,
       "source": "drinks:10"
     },
     {
       "name": "Água sem Gás",
-      "category": "Outras Bebidas",
+      "category": "Bebidas",
       "price_cents": 400,
       "description": null,
       "source": "drinks:10"
     },
     {
       "name": "Água com Gás",
-      "category": "Outras Bebidas",
+      "category": "Bebidas",
       "price_cents": 600,
       "description": null,
       "source": "drinks:10"
     },
     {
       "name": "Taça de Vinho Tinto",
-      "category": "Vinhos",
+      "category": "Bebidas",
       "price_cents": 2500,
       "description": "Consulte os rótulos e a disponibilidade.",
       "source": "drinks:11"
     },
     {
       "name": "Taça de Vinho Branco",
-      "category": "Vinhos",
+      "category": "Bebidas",
       "price_cents": 2300,
       "description": "Consulte os rótulos e a disponibilidade.",
       "source": "drinks:11"
     },
     {
       "name": "Dose de Whisky",
-      "category": "Destilados",
+      "category": "Bebidas",
       "price_cents": 1800,
       "description": null,
       "source": "food:6"
     },
     {
       "name": "Dose de Vodka",
-      "category": "Destilados",
+      "category": "Bebidas",
       "price_cents": 1200,
       "description": null,
       "source": "food:6"
     },
     {
       "name": "Cachaça Prata",
-      "category": "Destilados",
+      "category": "Bebidas",
       "price_cents": 1000,
       "description": null,
       "source": "food:6"
     },
     {
       "name": "Cachaça Especial",
-      "category": "Destilados",
+      "category": "Bebidas",
       "price_cents": 1300,
       "description": null,
       "source": "food:6"
