@@ -42,7 +42,7 @@ export function resolveMedia(url: string | null | undefined) {
 }
 
 /** Estrutura de adicionais persistida no jsonb `products.modifiers`. */
-export type ModifierGroup = { group: string; options: { name: string; price_cents: number }[] };
+export type ModifierGroup = { group: string; selection_mode?: "single" | "multiple"; options: { name: string; price_cents: number }[] };
 
 /** Normaliza o jsonb modifiers (unknown) para uma lista tipada e segura. */
 export function parseModifiers(raw: unknown): ModifierGroup[] {
@@ -53,6 +53,7 @@ export function parseModifiers(raw: unknown): ModifierGroup[] {
       const opts = Array.isArray(x["options"]) ? x["options"] : [];
       return {
         group: typeof x["group"] === "string" ? x["group"] : "",
+        ...(x["selection_mode"] === "single" ? { selection_mode: "single" as const } : {}),
         options: opts
           .filter((o): o is Record<string, unknown> => !!o && typeof o === "object")
           .map((o) => ({
@@ -70,6 +71,7 @@ export function cleanModifiers(groups: ModifierGroup[]): ModifierGroup[] {
   return groups
     .map((g) => ({
       group: g.group.trim(),
+      ...(g.selection_mode === "single" ? { selection_mode: "single" as const } : {}),
       options: g.options
         .map((o) => ({ name: o.name.trim(), price_cents: o.price_cents }))
         .filter((o) => o.name.length > 0),

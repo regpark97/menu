@@ -682,11 +682,16 @@ function CustomizeSheet({ product, onClose }: { product: Product | null; onClose
   const mods = (p?.modifiers as ModifierGroup[] | null) ?? [];
   const total = (p?.price_cents ?? 0) + Object.values(picked).reduce((a, b) => a + b, 0);
 
-  function toggle(group: string, name: string, price: number) {
+  function toggle(group: string, name: string, price: number, single: boolean) {
     const key = `${group}::${name}`;
     const next = { ...picked };
     if (key in next) delete next[key];
     else {
+      if (single) {
+        for (const selected of Object.keys(next)) {
+          if (selected.startsWith(`${group}::`)) delete next[selected];
+        }
+      }
       next[key] = price;
       if (p)
         track("modifier_select", {
@@ -714,7 +719,8 @@ function CustomizeSheet({ product, onClose }: { product: Product | null; onClose
                     return (
                       <button
                         key={o.name}
-                        onClick={() => toggle(g.group, o.name, o.price_cents)}
+                        aria-pressed={on}
+                        onClick={() => toggle(g.group, o.name, o.price_cents, g.selection_mode === "single")}
                         className={`flex w-full items-center justify-between rounded-xl border px-4 py-3.5 text-left transition ${on ? "border-gold bg-accent" : "border-border bg-secondary"}`}
                       >
                         <span className="flex items-center gap-3">

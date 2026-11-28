@@ -80,6 +80,18 @@ export function ModifiersEditor({
             </Button>
           </div>
 
+          <label className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+            Escolha do cliente
+            <select
+              aria-label={`Tipo de escolha: ${group.group || "novo grupo"}`}
+              value={group.selection_mode ?? "multiple"}
+              onChange={(event) => updateGroup(gi, { selection_mode: event.target.value === "single" ? "single" : "multiple" })}
+              className="h-9 rounded-md border border-input bg-background px-2 text-sm text-foreground"
+            >
+              <option value="single">Apenas uma opção</option>
+              <option value="multiple">Várias opções</option>
+            </select>
+          </label>
           <div className="mt-2 space-y-2">
             {group.options.map((opt, oi) => (
               <div key={oi} className="flex items-center gap-2">
