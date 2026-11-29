@@ -31,7 +31,7 @@ Esses limites protegem a gravação mesmo em chamadas diretas à API. Não subst
 - Telemetria tem fallback de sessão em memória, fila de até 200 eventos, lotes de até 50, uma requisição por vez, até cinco tentativas e validade de cinco minutos.
 - Monitor diário consulta diretamente a view pública no Supabase, verifica HTTP e conteúdo e falha em erros. Não promete impedir pausa do plano gratuito.
 - CI verifica tipos, lint, testes e build em pushes e pull requests.
-- Vite atualizado para 8.4.0 e Zod para 4.6.7; lockfile atualizado. Auditoria de produção sem vulnerabilidades. Restam quatro alertas moderados na cadeia de ferramentas de desenvolvimento do Drizzle/esbuild.
+- Vite atualizado para 8.4.0 e Zod para 4.6.7; lockfile atualizado. Os quatro alertas moderados que ainda restavam no Drizzle/esbuild também foram resolvidos: um override restrito a `@esbuild-kit/core-utils` usa esbuild 0.25.12, versão já usada pelo próprio Drizzle Kit. `npm audit` completo retorna zero vulnerabilidades. O CI passa a verificar também vulnerabilidades moderadas ou mais graves.
 - Corrigida a documentação de RLS e removidas instruções de reescrita de histórico publicado nos guias de deploy.
 
 ## Validação
@@ -41,6 +41,7 @@ Esses limites protegem a gravação mesmo em chamadas diretas à API. Não subst
 - Lint sem erros; nove avisos preexistentes de Fast Refresh.
 - Build para Vercel passou.
 - Consulta de disponibilidade real do Supabase passou.
+- Após corrigir o esbuild: transformações TypeScript síncrona e assíncrona e geração de migração Drizzle com schema fictício passaram. O teste foi feito em `tmp`, sem conexão nem alteração no banco.
 - Health Advisor sem erros ou avisos.
 
 O Security Advisor ainda sinaliza as três views públicas por executarem com permissões do proprietário. Isso é intencional na arquitetura atual: elas expõem somente as colunas públicas de estabelecimentos ativos, sem liberar as tabelas privadas. Trocar apenas para `security_invoker` reproduziria a indisponibilidade corrigida na migration 0011. Há também avisos sobre RPCs públicas que exigem revisão individual; não foram desativadas indiscriminadamente.
