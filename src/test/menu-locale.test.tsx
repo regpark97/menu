@@ -12,6 +12,7 @@ vi.mock("@tanstack/react-router", () => ({
 }));
 
 vi.mock("@/lib/telemetry", () => ({ initTelemetry: vi.fn(), track: vi.fn() }));
+const queryState = vi.hoisted(() => ({ errorTable: "" }));
 
 const tenant = {
   id: "t1",
@@ -50,8 +51,14 @@ vi.mock("@/integrations/supabase/client", () => ({
       const result = {
         select: () => result,
         eq: () => result,
-        order: async () => ({ data: table === "public_menu_products" ? products : categories }),
-        maybeSingle: async () => ({ data: table === "public_menu" ? tenant : null }),
+        order: async () => ({
+          data: table === "public_menu_products" ? products : categories,
+          error: queryState.errorTable === table ? { message: "offline" } : null,
+        }),
+        maybeSingle: async () => ({
+          data: table === "public_menu" ? tenant : null,
+          error: queryState.errorTable === table ? { message: "offline" } : null,
+        }),
       };
       return result;
     },
@@ -94,8 +101,18 @@ describe("Cardápio multilíngue", () => {
     vi.unstubAllGlobals();
   });
   beforeEach(() => {
-    products[0]!.modifiers = [{ group: "Tamanho", options: [{ name: "Grande", price_cents: 200 }] }];
-    vi.stubGlobal("IntersectionObserver", class { observe() {} disconnect() {} unobserve() {} });
+    queryState.errorTable = "";
+    products[0]!.modifiers = [
+      { group: "Tamanho", options: [{ name: "Grande", price_cents: 200 }] },
+    ];
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        observe() {}
+        disconnect() {}
+        unobserve() {}
+      },
+    );
     localStorage.clear();
     vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
       const text = new URL(String(input)).searchParams.get("q") ?? "";
@@ -109,22 +126,54 @@ describe("Cardápio multilíngue", () => {
     });
   });
 
-  it.each(["single", "multiple"] as const)("respeita seleção %s sem apagar outros grupos nem somar opções substituídas", async (mode) => {
-    products[0]!.modifiers = [
-      { group: "Proteína", selection_mode: mode, options: [{ name: "Frango", price_cents: 300 }, { name: "Camarão", price_cents: 800 }] },
-      { group: "Extras", options: [{ name: "Queijo", price_cents: 200 }] },
-    ];
-    screenMenu();
-    fireEvent.click(await screen.findByRole("button", { name: "Explorar cardápio" }));
-    fireEvent.click(await screen.findByRole("button", { name: "Personalizar" }));
-    fireEvent.click(screen.getByRole("button", { name: /Queijo/ }));
-    fireEvent.click(screen.getByRole("button", { name: /Frango/ }));
-    fireEvent.click(screen.getByRole("button", { name: /Camarão/ }));
-    expect(screen.getByRole("button", { name: /Frango/ })).toHaveAttribute("aria-pressed", mode === "single" ? "false" : "true");
-    expect(screen.getByRole("button", { name: /Camarão/ })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("button", { name: /Queijo/ })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByText(mode === "single" ? /23,00/ : /26,00/)).toBeInTheDocument();
-  });
+  it.each(["public_menu", "public_menu_children", "public_menu_products"])(
+    "mostra falha recuperável em %s sem alegar que o restaurante não existe",
+    async (table) => {
+      queryState.errorTable = table;
+      screenMenu();
+      expect(await screen.findByRole("alert")).toHaveTextContent("Não foi possível carregar");
+      expect(screen.queryByText("Estabelecimento não encontrado.")).not.toBeInTheDocument();
+      queryState.errorTable = "";
+      fireEvent.click(screen.getByRole("button", { name: "Tentar novamente" }));
+      expect(await screen.findByRole("button", { name: "Explorar cardápio" })).toBeInTheDocument();
+    },
+  );
+
+  it.each(["single", "multiple"] as const)(
+    "respeita seleção %s sem apagar outros grupos nem somar opções substituídas",
+    async (mode) => {
+      products[0]!.modifiers = [
+        {
+          group: "Proteína",
+          selection_mode: mode,
+          options: [
+            { name: "Frango", price_cents: 300 },
+            { name: "Camarão", price_cents: 800 },
+          ],
+        },
+        { group: "Extras", options: [{ name: "Queijo", price_cents: 200 }] },
+      ];
+      screenMenu();
+      fireEvent.click(await screen.findByRole("button", { name: "Explorar cardápio" }));
+      fireEvent.click(await screen.findByRole("button", { name: "Personalizar" }));
+      fireEvent.click(screen.getByRole("button", { name: /Queijo/ }));
+      fireEvent.click(screen.getByRole("button", { name: /Frango/ }));
+      fireEvent.click(screen.getByRole("button", { name: /Camarão/ }));
+      expect(screen.getByRole("button", { name: /Frango/ })).toHaveAttribute(
+        "aria-pressed",
+        mode === "single" ? "false" : "true",
+      );
+      expect(screen.getByRole("button", { name: /Camarão/ })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      expect(screen.getByRole("button", { name: /Queijo/ })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      expect(screen.getByText(mode === "single" ? /23,00/ : /26,00/)).toBeInTheDocument();
+    },
+  );
 
   it("troca a UI e traduz os pratos/opções sem mudar o cálculo", async () => {
     screenMenu();

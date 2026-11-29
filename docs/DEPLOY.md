@@ -94,22 +94,11 @@ some depois de ~20 horas.
 **A correção:**
 
 ```powershell
-# 1. Diagnóstico — veja o autor dos 5 últimos commits
+# Configure o autor somente para os próximos commits
+git config user.name "regpark97"
+git config user.email "lilomitofwdase@gmail.com"
 git log -5 --pretty=format:'%h | %an <%ae> | %s'
-
-# 2. Backup (SEMPRE antes de reescrever histórico)
-git branch backup-pre-rewrite
-
-# 3. Reescrever o autor de todos os commits
-git filter-branch --env-filter '
-  export GIT_AUTHOR_NAME="regpark97"
-  export GIT_AUTHOR_EMAIL="lilomitofwdase@gmail.com"
-  export GIT_COMMITTER_NAME="regpark97"
-  export GIT_COMMITTER_EMAIL="lilomitofwdase@gmail.com"
-' -- --all
-
-# 4. Enviar (force — reescreveu histórico)
-git push --force-with-lease origin main
+# Refaça o deploy do commit existente na Vercel ou envie um novo commit normal.
 ```
 
 **Resultado:** deploy `READY` em **26 segundos**.
@@ -126,7 +115,7 @@ git push --force-with-lease origin main
 
 > ⚠️ **Sobre o force-push:** este repositório está conectado ao **Lovable**, que espelha
 > o histórico. Reescrever histórico publicado pode fazer o usuário perder histórico no
-> editor do Lovable. Só faça isso com o deploy realmente bloqueado, e sempre com backup.
+> editor do Lovable. Não use force-push, rebase, amend ou squash em commits já publicados. Refaça o deploy ou publique um commit novo.
 
 ### 3.2 Site não abria — `ssoProtection` (Vercel Authentication)
 

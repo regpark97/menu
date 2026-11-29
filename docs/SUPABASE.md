@@ -118,10 +118,7 @@ resolução de nomes criando um schema malicioso.
 
 ### `user_roles` — ⚠️ o furo que foi fechado
 
-**Antes** (perigoso): RLS ativado + `GRANT` para `authenticated`, mas **nenhuma policy**.
-No Postgres, tabela com RLS ativo e **zero policies** libera **tudo** para os papéis com
-privilégio concedido. Resultado: **qualquer usuário logado inseria
-`(auth.uid(), 'super_admin')` em `user_roles` e virava Super Admin do sistema.**
+**Regra correta:** com RLS ativo e nenhuma policy aplicável, os papéis sujeitos a RLS não acessam linhas. GRANT não substitui policies. O proprietário da tabela e papéis com BYPASSRLS são exceções. A revisão histórica não demonstrou exploração da promoção de papéis; o hardening restringe privilégios e remove a promoção automática do primeiro cadastro.
 
 **Depois** (`hardening.sql`):
 
@@ -327,16 +324,16 @@ comportamento projetado, não um bug. (Ver melhoria opcional 4.5 do `HANDOFF.md`
 
 ---
 
-## 9. Regra fundamental do Postgres que causou o furo
+## 9. Regra fundamental do PostgreSQL
 
-> **RLS ativado + zero policies = tabela liberada** (para papéis com `GRANT`).
+> **RLS ativo + nenhuma policy aplicável = acesso negado às linhas**, para papéis sujeitos a RLS.
 
-Muita gente acredita no contrário. O padrão seguro é:
+O padrão seguro é:
 
 1. `alter table … enable row level security`
 2. `revoke` os privilégios amplos que o Supabase concede por padrão
 3. Criar **policies explícitas** para cada operação necessária
 
-Se você criar uma tabela nova e só ativar RLS, ela está **aberta**.
+Uma tabela com RLS ativo precisa de policies para permitir acesso normal. Proprietários e papéis com BYPASSRLS exigem revisão separada.
 
 > físicas, apenas as desvincula (elas voltam a poder ser reutilizadas).

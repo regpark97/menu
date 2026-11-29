@@ -96,16 +96,17 @@ function CustomerContent() {
   const { t } = Route.useSearch();
   const [screen, setScreen] = useState<"hub" | "gate" | "feed">("hub");
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["menu", slug],
     queryFn: async () => {
       // View pública enxuta (migration 0009): sem wifi_password, plan, owner.
       // A senha do Wi-Fi vem sob demanda via RPC tenant_wifi ao abrir o modal.
-      const { data: tenant } = await supabase
+      const { data: tenant, error: tenantError } = await supabase
         .from("public_menu")
         .select("*")
         .eq("slug", slug)
         .maybeSingle();
+      if (tenantError) throw tenantError;
       if (!tenant) return null;
       const [cats, prods] = await Promise.all([
         supabase
@@ -119,6 +120,8 @@ function CustomerContent() {
           .eq("tenant_id", tenant.id)
           .order("sort_order"),
       ]);
+      if (cats.error) throw cats.error;
+      if (prods.error) throw prods.error;
       return { tenant, categories: cats.data ?? [], products: prods.data ?? [] };
     },
   });
@@ -133,6 +136,7 @@ function CustomerContent() {
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-gold border-t-transparent" />
       </div>
     );
+  if (isError) return <MenuLoadError onRetry={() => void refetch()} />;
   if (!data) return <TranslatedNotFound />;
 
   return (
@@ -163,6 +167,21 @@ function CustomerContent() {
       )}
       <WaiterButton tenantId={data.tenant.id} table={t ?? undefined} />
     </MenuContentProvider>
+  );
+}
+
+function MenuLoadError({ onRetry }: { onRetry: () => void }) {
+  const { t } = useMenuLanguage();
+  return (
+    <div
+      role="alert"
+      className="flex h-dvh flex-col items-center justify-center gap-4 px-6 text-center"
+    >
+      <p>{t("menuLoadError")}</p>
+      <button onClick={onRetry} className="rounded-xl bg-primary px-5 py-3 text-primary-foreground">
+        {t("retry")}
+      </button>
+    </div>
   );
 }
 
@@ -720,7 +739,9 @@ function CustomizeSheet({ product, onClose }: { product: Product | null; onClose
                       <button
                         key={o.name}
                         aria-pressed={on}
-                        onClick={() => toggle(g.group, o.name, o.price_cents, g.selection_mode === "single")}
+                        onClick={() =>
+                          toggle(g.group, o.name, o.price_cents, g.selection_mode === "single")
+                        }
                         className={`flex w-full items-center justify-between rounded-xl border px-4 py-3.5 text-left transition ${on ? "border-gold bg-accent" : "border-border bg-secondary"}`}
                       >
                         <span className="flex items-center gap-3">

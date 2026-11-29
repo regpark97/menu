@@ -44,3 +44,9 @@ dist-ssr
 
 # Visual Studio (lixo local)
 .vs/
+
+# Cópias e evidências locais de importação/diagnóstico
+.diagnostics/
+tmp/
+menu-main/
+lang-test-result.json

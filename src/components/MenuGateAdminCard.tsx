@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 export function MenuGateAdminCard({ tenant }: { tenant: Tables<"tenants"> }) {
   const qc = useQueryClient();
   const [saving, setSaving] = useState(false);
+  const [exporting, setExporting] = useState(false);
   const { data: leads = [] } = useQuery({
     queryKey: ["menu-gate-leads", tenant.id],
     retry: false,
@@ -42,16 +43,41 @@ export function MenuGateAdminCard({ tenant }: { tenant: Tables<"tenants"> }) {
     setSaving(false);
   }
 
-  function exportCsv() {
-    const blob = new Blob([leadsToCsv(leads)], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `contatos-${tenant.slug}.csv`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 0);
+  async function exportCsv() {
+    if (exporting) return;
+    setExporting(true);
+    try {
+      const allLeads: typeof leads = [];
+      const cutoff = new Date().toISOString();
+      const pageSize = 500;
+      for (let offset = 0; ; offset += pageSize) {
+        const { data, error } = await supabase
+          .from("menu_gate_leads")
+          .select("id,full_name,whatsapp,created_at")
+          .eq("tenant_id", tenant.id)
+          .lte("created_at", cutoff)
+          .order("created_at", { ascending: false })
+          .order("id", { ascending: false })
+          .range(offset, offset + pageSize - 1);
+        if (error) throw error;
+        allLeads.push(...(data ?? []));
+        if (!data || data.length < pageSize) break;
+      }
+      const blob = new Blob([leadsToCsv(allLeads)], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `contatos-${tenant.slug}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 0);
+      toast.success(`${allLeads.length} contatos exportados`);
+    } catch {
+      toast.error("Não foi possível exportar os contatos. Tente novamente.");
+    } finally {
+      setExporting(false);
+    }
   }
 
   return (
@@ -77,8 +103,13 @@ export function MenuGateAdminCard({ tenant }: { tenant: Tables<"tenants"> }) {
       </div>
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-sm font-medium">Contatos recentes</h3>
-        <Button variant="outline" size="sm" disabled={leads.length === 0} onClick={exportCsv}>
-          <Download className="h-4 w-4" /> Baixar CSV
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={exporting || leads.length === 0}
+          onClick={() => void exportCsv()}
+        >
+          <Download className="h-4 w-4" /> {exporting ? "Exportando…" : "Baixar todos os contatos"}
         </Button>
       </div>
       {leads.length === 0 ? (

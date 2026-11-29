@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Bell, Receipt, UserRound, X, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -30,37 +30,47 @@ export function WaiterButton({
   const [sending, setSending] = useState<CallKind | null>(null);
   const [cooldown, setCooldown] = useState(false);
 
+  useEffect(() => {
+    if (!cooldown) return;
+    const timer = setTimeout(() => setCooldown(false), 120_000);
+    return () => clearTimeout(timer);
+  }, [cooldown]);
+
   async function call(kind: CallKind) {
     if (sending || cooldown) return;
     setSending(kind);
-    const { error } = await supabase.rpc("call_waiter", {
-      _tenant: tenantId,
-      _table: table ?? "",
-      _kind: kind,
-    });
-    setSending(null);
-    if (error) {
-      if (error.message.includes("Aguarde")) {
-        setCooldown(true);
-        toast.error(t("waiterCooldown"));
-      } else {
-        toast.error(t("waiterError"));
+    try {
+      const { error } = await supabase.rpc("call_waiter", {
+        _tenant: tenantId,
+        _table: table ?? "",
+        _kind: kind,
+      });
+      if (error) {
+        if (error.message.includes("Aguarde")) {
+          setCooldown(true);
+          toast.error(t("waiterCooldown"));
+        } else {
+          toast.error(t("waiterError"));
+        }
+        return;
       }
-      return;
+      setOpen(false);
+      setCooldown(true);
+      toast.success(
+        kind === "bill"
+          ? t("waiterToastBill")
+          : kind === "manager"
+            ? t("waiterToastManager")
+            : table
+              ? t("waiterToastTable", table)
+              : t("waiterToast"),
+        { duration: 5000 },
+      );
+    } catch {
+      toast.error(t("waiterError"));
+    } finally {
+      setSending(null);
     }
-    setOpen(false);
-    setCooldown(true);
-    toast.success(
-      kind === "bill"
-        ? t("waiterToastBill")
-        : kind === "manager"
-          ? t("waiterToastManager")
-          : table
-            ? t("waiterToastTable", table)
-            : t("waiterToast"),
-      { duration: 5000 },
-    );
-    setTimeout(() => setCooldown(false), 120_000);
   }
 
   return (

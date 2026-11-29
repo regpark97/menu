@@ -2,9 +2,8 @@
 -- SipFlow — Correção de segurança (rodar no Supabase → SQL Editor)
 -- ----------------------------------------------------------------------------
 -- Corrige dois furos críticos:
---   1) Qualquer usuário logado podia se promover a Super Admin, porque
---      `user_roles` tinha RLS ativo + GRANT para `authenticated`, mas NENHUMA
---      policy de INSERT/DELETE. No Postgres, "sem policy" = liberado.
+--   1) Restringe explicitamente a gestão de papéis. RLS sem policy aplicável
+--      nega acesso aos papéis sujeitos a RLS; GRANT sozinho não libera linhas.
 --   2) O gatilho `handle_new_user` promovia o primeiro usuário cadastrado a
 --      Super Admin. Se o seu usuário sumisse, o próximo estranho que se
 --      cadastrasse virava dono do sistema.

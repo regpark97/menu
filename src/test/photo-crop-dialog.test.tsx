@@ -13,7 +13,14 @@ vi.mock("react-easy-crop", () => ({
     onCropComplete: (area: Area, pixels: Area) => void;
   }) => (
     <div data-testid="cropper" data-aspect={aspect} data-zoom={zoom}>
-      <button onClick={() => onCropComplete({}, { x: 0, y: 0, width: 540, height: 960 })}>
+      <button
+        onClick={() =>
+          onCropComplete(
+            { x: 0, y: 0, width: 100, height: 100 },
+            { x: 0, y: 0, width: 540, height: 960 },
+          )
+        }
+      >
         Área mockada
       </button>
     </div>

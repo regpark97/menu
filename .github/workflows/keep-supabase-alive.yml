@@ -1,28 +1,22 @@
-name: Keep Supabase awake
+name: Check Supabase availability
 
-# O plano Free do Supabase pausa projetos após ~7 dias sem atividade.
-# Este workflow faz uma requisição diária ao destino da tag NFC, que executa
-# uma query real em `nfc_tags` — o suficiente para o Supabase registrar uso.
-
+# Consulta real de diagnóstico; não garante ausência de pausa no plano Free.
 on:
   schedule:
-    # Todo dia às 09:17 UTC (06:17 BRT). Fora do pico, minuto "aleatório".
     - cron: "17 9 * * *"
-  workflow_dispatch: # permite rodar manualmente pela aba Actions
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  ping:
+  check-database:
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
-      - name: Ping NFC route (toca o Supabase)
-        run: |
-          set -euo pipefail
-          URL="https://bupin-app.vercel.app/t/tag-001"
-          echo "Pingando $URL"
-          code=$(curl -s -o /dev/null -w "%{http_code}" -L --max-time 30 "$URL" || echo "000")
-          echo "HTTP $code"
-          # 200 = ok. Não falhamos o job em códigos inesperados para não
-          # gerar e-mail de falha toda vez; só alertamos no log.
-          if [ "$code" != "200" ]; then
-            echo "::warning::Resposta inesperada ($code). Verifique o deploy e o Supabase."
-          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Query Supabase public menu
+        run: node scripts/check-supabase.mjs

@@ -21,6 +21,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { safeExternalUrl } from "@/lib/tag-url";
 
 export const Route = createFileRoute("/t/$tag")({
   ssr: false,
@@ -44,24 +45,37 @@ function TagRedirect() {
   const [error, setError] = useState(false);
 
   useEffect(() => {
+    let cancelled = false;
+    setError(false);
     (async () => {
-      // RPC resolve_tag (migration 0009): consulta pontual, sem expor a
-      // tabela nfc_tags para leitura anônima generalizada.
-      const { data } = await supabase.rpc("resolve_tag", { _code: tag });
-      const row = data && data.length ? data[0] : null;
-      if (!row || !row.active) return setError(true);
-      if (row.custom_redirect_url) {
-        window.location.replace(row.custom_redirect_url);
-        return;
+      try {
+        // RPC resolve_tag (migration 0009): consulta pontual, sem expor a
+        // tabela nfc_tags para leitura anônima generalizada.
+        const { data, error: queryError } = await supabase.rpc("resolve_tag", { _code: tag });
+        if (cancelled) return;
+        if (queryError) throw queryError;
+        const row = data && data.length ? data[0] : null;
+        if (!row || !row.active) return setError(true);
+        if (row.custom_redirect_url) {
+          const url = safeExternalUrl(row.custom_redirect_url);
+          if (!url) return setError(true);
+          window.location.replace(url);
+          return;
+        }
+        if (!row.slug) return setError(true);
+        navigate({
+          to: "/c/$slug",
+          params: { slug: row.slug },
+          search: { t: row.table_label ?? undefined },
+          replace: true,
+        });
+      } catch {
+        if (!cancelled) setError(true);
       }
-      if (!row.slug) return setError(true);
-      navigate({
-        to: "/c/$slug",
-        params: { slug: row.slug },
-        search: { t: row.table_label ?? undefined },
-        replace: true,
-      });
     })();
+    return () => {
+      cancelled = true;
+    };
   }, [tag, navigate]);
 
   return (

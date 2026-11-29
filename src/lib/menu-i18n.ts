@@ -14,6 +14,24 @@ export const LANGUAGE_OPTIONS: { locale: MenuLocale; flag: string; name: string 
 type Messages = readonly [string, string, string, string, string, string, string];
 
 export const UI_MESSAGES = {
+  menuLoadError: [
+    "Não foi possível carregar o cardápio. Tente novamente.",
+    "Could not load the menu. Please try again.",
+    "Impossible de charger le menu. Réessayez.",
+    "Impossibile caricare il menu. Riprova.",
+    "No se pudo cargar el menú. Inténtalo de nuevo.",
+    "Не удалось загрузить меню. Попробуйте снова.",
+    "无法加载菜单，请重试。",
+  ],
+  retry: [
+    "Tentar novamente",
+    "Try again",
+    "Réessayer",
+    "Riprova",
+    "Reintentar",
+    "Повторить",
+    "重试",
+  ],
   explore: [
     "Explorar cardápio",
     "Explore menu",

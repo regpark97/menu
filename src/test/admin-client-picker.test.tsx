@@ -28,11 +28,11 @@ vi.mock("@/integrations/supabase/client", () => ({
     },
     from: (table: string) => {
       const builder: Record<string, unknown> = {};
-      builder.select = () => builder;
-      builder.eq = () => builder;
-      builder.limit = () => builder;
-      builder.maybeSingle = async () => ({ data: null });
-      builder.order = async () => ({
+      builder["select"] = () => builder;
+      builder["eq"] = () => builder;
+      builder["limit"] = () => builder;
+      builder["maybeSingle"] = async () => ({ data: null });
+      builder["order"] = async () => ({
         data:
           table === "tenants"
             ? [
@@ -42,7 +42,7 @@ vi.mock("@/integrations/supabase/client", () => ({
             : [],
         error: null,
       });
-      builder.then = (resolve: (result: unknown) => unknown) =>
+      builder["then"] = (resolve: (result: unknown) => unknown) =>
         Promise.resolve({ data: [{ role: "super_admin" }], error: null }).then(resolve);
       return builder;
     },

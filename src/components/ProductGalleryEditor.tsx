@@ -29,6 +29,7 @@ export function ProductGalleryEditor({
   const [cropSource, setCropSource] = useState<string | null>(null);
   const [replaceTarget, setReplaceTarget] = useState<string | null>(null);
   const [override, setOverride] = useState<GalleryItem[] | null>(null);
+  const cropFile = cropFiles[0];
   const fallback = galleryDraft(
     parseGallery(product.media_gallery),
     parseGallery(product.pending_media_gallery),
@@ -271,9 +272,9 @@ export function ProductGalleryEditor({
       {product.moderation_status === "pending" && (
         <p className="mt-3 text-xs text-warning">Mudanças nas fotos aguardando aprovação.</p>
       )}
-      {cropSource && cropFiles[0] && (
+      {cropSource && cropFile && (
         <PhotoCropDialog
-          key={`${cropFiles[0].name}-${cropFiles.length}-${replaceTarget ?? "new"}`}
+          key={`${cropFile.name}-${cropFiles.length}-${replaceTarget ?? "new"}`}
           imageUrl={cropSource}
           remaining={cropFiles.length}
           onCancel={() => {
@@ -285,10 +286,10 @@ export function ProductGalleryEditor({
             setReplaceTarget(null);
           }}
           onConfirm={async (pixels) => {
-            const file = await cropImageForCard(cropFiles[0], pixels);
+            const file = await cropImageForCard(cropFile, pixels);
             return sendFile(file, replaceTarget);
           }}
-          onUseOriginal={replaceTarget ? undefined : () => sendFile(cropFiles[0])}
+          {...(!replaceTarget ? { onUseOriginal: () => sendFile(cropFile) } : {})}
         />
       )}
     </div>

@@ -14,13 +14,13 @@ vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     from: () => {
       const query: Record<string, unknown> = {};
-      query.update = (data: unknown) => {
+      query["update"] = (data: unknown) => {
         mocks.update(data);
         return query;
       };
-      query.eq = () => query;
-      query.select = () => query;
-      query.single = async () => ({ data: { moderation_status: "pending" } });
+      query["eq"] = () => query;
+      query["select"] = () => query;
+      query["single"] = async () => ({ data: { moderation_status: "pending" } });
       return query;
     },
   },
@@ -63,7 +63,15 @@ vi.mock("@/components/PhotoCropDialog", () => ({
 
 import { ProductGalleryEditor } from "@/components/ProductGalleryEditor";
 
-const product = {
+const product: Tables<"products"> = {
+  category_id: null,
+  description: null,
+  is_available: true,
+  is_featured: false,
+  modifiers: [],
+  name: "Prato",
+  price_cents: 1000,
+  sort_order: 1,
   id: "prato-1",
   tenant_id: "tenant-1",
   media_url: "capa-atual.mp4",
@@ -73,7 +81,7 @@ const product = {
   media_gallery: [],
   pending_media_gallery: [{ url: "extra-1.jpg", type: "image" }],
   moderation_status: "pending",
-} as Tables<"products">;
+};
 
 function renderEditor(overrides: Partial<Tables<"products">> = {}) {
   const base = { ...product, ...overrides };
