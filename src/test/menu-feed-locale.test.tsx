@@ -3,26 +3,51 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import type { Tables } from "@/integrations/supabase/types";
 import { Feed } from "@/routes/c.$slug";
 import { LanguageSelector } from "@/components/LanguageSelector";
-import { MenuLanguageProvider, MenuContentProvider, useMenuLanguage } from "@/hooks/use-menu-language";
+import {
+  MenuLanguageProvider,
+  MenuContentProvider,
+  useMenuLanguage,
+} from "@/hooks/use-menu-language";
 import { WaiterButton } from "@/components/WaiterButton";
 
 vi.mock("@/integrations/supabase/client", () => ({ supabase: {} }));
 vi.mock("@/lib/telemetry", () => ({ initTelemetry: vi.fn(), track: vi.fn() }));
-vi.stubGlobal("IntersectionObserver", class {
-  observe() {}
-  disconnect() {}
-  unobserve() {}
-});
+vi.stubGlobal(
+  "IntersectionObserver",
+  class {
+    observe() {}
+    disconnect() {}
+    unobserve() {}
+  },
+);
 
-const categories = [{ id: "c1", tenant_id: "t1", name: "Bebidas", sort_order: 1 }] as Tables<"public_menu_children">[];
-const products = [{
-  id: "p1", tenant_id: "t1", category_id: "c1", name: "Café da casa", description: "Leite fresco",
-  price_cents: 1300, is_featured: false, is_available: true, media_url: "/hero.jpg", media_type: "image",
-  media_gallery: [], modifiers: [{ group: "Tamanho", options: [{ name: "Grande", price_cents: 200 }] }], sort_order: 1,
-}] as Tables<"public_menu_products">[];
+const categories = [
+  { id: "c1", tenant_id: "t1", name: "Bebidas", sort_order: 1 },
+] as Tables<"public_menu_children">[];
+const products = [
+  {
+    id: "p1",
+    tenant_id: "t1",
+    category_id: "c1",
+    name: "Café da casa",
+    description: "Leite fresco",
+    price_cents: 1300,
+    is_featured: false,
+    is_available: true,
+    media_url: "/hero.jpg",
+    media_type: "image",
+    media_gallery: [],
+    modifiers: [{ group: "Tamanho", options: [{ name: "Grande", price_cents: 200 }] }],
+    sort_order: 1,
+  },
+] as Tables<"public_menu_products">[];
 
 const translated: Record<string, string> = {
-  Bebidas: "Drinks", "Café da casa": "Breakfast coffee", "Leite fresco": "Fresh milk", Tamanho: "Size", Grande: "Large",
+  Bebidas: "Drinks",
+  "Café da casa": "Breakfast coffee",
+  "Leite fresco": "Fresh milk",
+  Tamanho: "Size",
+  Grande: "Large",
 };
 
 function MenuFixture() {
@@ -40,14 +65,23 @@ describe("Feed em inglês com tradução em cache", () => {
   beforeEach(() => {
     localStorage.clear();
     localStorage.setItem("bupin-menu-locale", "en");
-    localStorage.setItem("bupin-menu-mt-v1", JSON.stringify(Object.fromEntries(
-      Object.entries(translated).map(([source, text]) => [`en:${source}`, text]),
-    )));
+    localStorage.setItem(
+      "bupin-menu-mt-v1",
+      JSON.stringify(
+        Object.fromEntries(
+          Object.entries(translated).map(([source, text]) => [`en:${source}`, text]),
+        ),
+      ),
+    );
     vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
       const text = new URL(String(input)).searchParams.get("q") ?? "";
-      return { ok: true, json: async () => ({
-        responseData: { translatedText: translated[text] ?? text }, responseStatus: 200,
-      }) } as Response;
+      return {
+        ok: true,
+        json: async () => ({
+          responseData: { translatedText: translated[text] ?? text },
+          responseStatus: 200,
+        }),
+      } as Response;
     });
   });
 

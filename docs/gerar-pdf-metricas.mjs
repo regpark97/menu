@@ -26,9 +26,22 @@ const C = {
 
 // ── Encoding WinAnsi ─────────────────────────────────────────────────────────
 const MAP = {
-  "–": 0x96, "—": 0x97, "÷": 0xf7, "×": 0xd7, "≥": 0xb3, "≤": 0xa3,
-  "“": 0x93, "”": 0x94, "‘": 0x91, "’": 0x92, "•": 0x95,
-  "→": 0x3e, "✓": 0xfb, "✔": 0xfb, "▲": 0x1e, "●": 0x95,
+  "–": 0x96,
+  "—": 0x97,
+  "÷": 0xf7,
+  "×": 0xd7,
+  "≥": 0xb3,
+  "≤": 0xa3,
+  "“": 0x93,
+  "”": 0x94,
+  "‘": 0x91,
+  "’": 0x92,
+  "•": 0x95,
+  "→": 0x3e,
+  "✓": 0xfb,
+  "✔": 0xfb,
+  "▲": 0x1e,
+  "●": 0x95,
 };
 function winAnsi(str) {
   const bytes = [];
@@ -197,7 +210,16 @@ function wrapRuns(parts, size, maxW) {
 }
 
 // Parágrafo de ordem corrente (corpo).
-function para(text, { size = 10.5, color = { body: C.ink, head: C.coffeeDark }, x = MARGIN, maxW = CONTENT_W, lh = null } = {}) {
+function para(
+  text,
+  {
+    size = 10.5,
+    color = { body: C.ink, head: C.coffeeDark },
+    x = MARGIN,
+    maxW = CONTENT_W,
+    lh = null,
+  } = {},
+) {
   const parts = runs(text);
   const lineH = lh ?? size * 1.5;
   const lines = wrapRuns(parts, size, maxW);
@@ -208,7 +230,21 @@ function para(text, { size = 10.5, color = { body: C.ink, head: C.coffeeDark }, 
   }
 }
 
-export { runs, drawRuns, wrapRuns, para, needBlock, startPage, finishPage, MARGIN, CONTENT_W, TOP, BOTTOM, PAGE_W, PAGE_H };
+export {
+  runs,
+  drawRuns,
+  wrapRuns,
+  para,
+  needBlock,
+  startPage,
+  finishPage,
+  MARGIN,
+  CONTENT_W,
+  TOP,
+  BOTTOM,
+  PAGE_W,
+  PAGE_H,
+};
 
 // ── Componentes ──────────────────────────────────────────────────────────────
 let sectionNo = 0;
@@ -400,10 +436,16 @@ function buildContent() {
     { label: "WI-FI", value: "conforto", note: "fica mais tempo", color: C.coffee },
   ]);
   spacer(2);
-  bullet("**Sessões abertas:** quantas vezes alguém abriu o cardápio. Se cair, verifique os cartões NFC/QR das mesas.");
-  bullet("**Visualizações de pratos:** views ÷ sessões mostra quantos pratos cada pessoa vê. Quanto maior, mais engajado.");
+  bullet(
+    "**Sessões abertas:** quantas vezes alguém abriu o cardápio. Se cair, verifique os cartões NFC/QR das mesas.",
+  );
+  bullet(
+    "**Visualizações de pratos:** views ÷ sessões mostra quantos pratos cada pessoa vê. Quanto maior, mais engajado.",
+  );
   bullet("**Cliques no Google Review:** é a prova social que você quer no Google Maps.");
-  bullet("**Aberturas de Wi-Fi:** indicam cliente confortável, que fica mais tempo e consome mais.");
+  bullet(
+    "**Aberturas de Wi-Fi:** indicam cliente confortável, que fica mais tempo e consome mais.",
+  );
   spacer(6);
 
   sectionHeading("Qualidade e conversão — os mais estratégicos");
@@ -439,10 +481,18 @@ function buildContent() {
   });
 
   sectionHeading("Como cruzar as colunas");
-  bullet("**Atenção alta + Interesse alto:** prato campeão. Destaque na abertura, melhore fotos, teste preço/margem.");
-  bullet("**Atenção alta + Interesse baixo:** curiosidade sem ação. Reveja descrição/preço — talvez pareça caro.");
-  bullet("**Atenção baixa + Views altas:** passou batido. Foto/vídeo fraco ou posição ruim — regrave ou reordene.");
-  bullet("**Interesse baixo (<5%) com muitas views:** prato frio. Re-posicione ou foque margem em outro.");
+  bullet(
+    "**Atenção alta + Interesse alto:** prato campeão. Destaque na abertura, melhore fotos, teste preço/margem.",
+  );
+  bullet(
+    "**Atenção alta + Interesse baixo:** curiosidade sem ação. Reveja descrição/preço — talvez pareça caro.",
+  );
+  bullet(
+    "**Atenção baixa + Views altas:** passou batido. Foto/vídeo fraco ou posição ruim — regrave ou reordene.",
+  );
+  bullet(
+    "**Interesse baixo (<5%) com muitas views:** prato frio. Re-posicione ou foque margem em outro.",
+  );
   bullet("**Muitas personalizações:** garanta adicionais completos e com preço — é receita fácil.");
   card(
     "Onde estão os olhos, está o dinheiro. **Interesse acima de 15%** (verde) é forte candidato a prato-vitrine da casa.",
@@ -451,12 +501,16 @@ function buildContent() {
 
   sectionHeading("Painel por mesa (Fase 2)");
   bullet("**Sessões por mesa:** quantas visitas aquela mesa abriu.");
-  bullet("**Chamadas por mesa:** pedidos de garçom/conta/gerente. Muitas chamadas indicam fila de atendimento ou mesa que precisa de atenção.");
+  bullet(
+    "**Chamadas por mesa:** pedidos de garçom/conta/gerente. Muitas chamadas indicam fila de atendimento ou mesa que precisa de atenção.",
+  );
 
   sectionHeading("O filtro de período (7 / 15 / 30 dias)");
   bullet("**7 dias:** reação a um evento recente (mudou uma foto, fim de semana, prato novo).");
   bullet("**30 dias:** tendência real e estável — use para decisões de cardápio e preço.");
-  bullet("Compare o mesmo período entre si; se trocou uma foto, o antes/depois no 7 dias mostra o efeito.");
+  bullet(
+    "Compare o mesmo período entre si; se trocou uma foto, o antes/depois no 7 dias mostra o efeito.",
+  );
 
   sectionHeading("Roteiro rápido — 5 minutos por semana");
   bullet("**1.** As sessões subiram ou caíram? (alcance físico/QR)");
@@ -505,8 +559,12 @@ function assemble() {
     objects.push(body);
     return objects.length;
   };
-  const F1 = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
-  const F2 = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+  const F1 = addObj(
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+  );
+  const F2 = addObj(
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
+  );
 
   // Objeto de imagem (XObject) — stream binário, montado separadamente.
   const logo = loadLogoImage();
@@ -587,7 +645,3 @@ buildContent();
 const out = join(__dirname, "metricas-bupin.pdf");
 writeFileSync(out, assemble());
 console.log("PDF gerado:", out, `(${pages.length} páginas)`);
-
-
-
-

@@ -49,7 +49,9 @@ if (files.length === 0) {
   process.exit(1);
 }
 
-console.log(`\nMigrando ${files.length} arquivo(s) para o projeto Supabase:\n  ${url.replace(/:[^:@/]+@/, ":***@")}\n`);
+console.log(
+  `\nMigrando ${files.length} arquivo(s) para o projeto Supabase:\n  ${url.replace(/:[^:@/]+@/, ":***@")}\n`,
+);
 
 const sql = postgres(url, { max: 1, prepare: false, ssl: "require", onnotice: () => {} });
 
@@ -88,9 +90,21 @@ try {
 
   console.log("\n=== VERIFICACAO FINAL ===");
   const checks = [
-    ["tabelas", `select count(*)::int as n from information_schema.tables where table_schema='public' and table_name in ('tenants','categories','products','nfc_tags','user_roles','telemetry_events')`, 6],
-    ["funcoes", `select count(*)::int as n from pg_proc where proname in ('has_role','can_manage_tenant','guard_moderation','handle_new_user','product_intelligence')`, 5],
-    ["trigger auth", `select count(*)::int as n from pg_trigger where tgname='on_auth_user_created'`, 1],
+    [
+      "tabelas",
+      `select count(*)::int as n from information_schema.tables where table_schema='public' and table_name in ('tenants','categories','products','nfc_tags','user_roles','telemetry_events')`,
+      6,
+    ],
+    [
+      "funcoes",
+      `select count(*)::int as n from pg_proc where proname in ('has_role','can_manage_tenant','guard_moderation','handle_new_user','product_intelligence')`,
+      5,
+    ],
+    [
+      "trigger auth",
+      `select count(*)::int as n from pg_trigger where tgname='on_auth_user_created'`,
+      1,
+    ],
     ["tenant demo", `select count(*)::int as n from public.tenants`, 1],
     ["produtos", `select count(*)::int as n from public.products`, 1],
     ["bucket media", `select count(*)::int as n from storage.buckets where id='media'`, 1],
@@ -104,7 +118,11 @@ try {
     console.log(`  ${ok ? "OK  " : "FALTA"} ${label.padEnd(14)} ${row.n} (esperado >= ${min})`);
   }
 
-  console.log(allOk ? "\nMigracao concluida com sucesso!\n" : "\nMigracao terminou, mas algo ficou faltando (veja acima).\n");
+  console.log(
+    allOk
+      ? "\nMigracao concluida com sucesso!\n"
+      : "\nMigracao terminou, mas algo ficou faltando (veja acima).\n",
+  );
   process.exitCode = allOk ? 0 : 1;
 } finally {
   await sql.end();

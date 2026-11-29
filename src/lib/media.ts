@@ -39,10 +39,11 @@ export function assertValidMedia(file: File) {
       );
   } else {
     if (file.size > MAX_IMAGE_BYTES)
-      throw new Error(`Imagem muito grande (${human(file.size)}). Envie até ${human(MAX_IMAGE_BYTES)}.`);
+      throw new Error(
+        `Imagem muito grande (${human(file.size)}). Envie até ${human(MAX_IMAGE_BYTES)}.`,
+      );
   }
-  if (!/^image\/|^video\//.test(file.type))
-    throw new Error("Envie uma imagem ou vídeo.");
+  if (!/^image\/|^video\//.test(file.type)) throw new Error("Envie uma imagem ou vídeo.");
 }
 
 /**
@@ -60,7 +61,9 @@ export async function uploadMedia(file: File, folder: string) {
   const path = `${folder}/${Date.now()}.${ext}`;
   const up = await supabase.storage.from("media").upload(path, file, { contentType: file.type });
   if (up.error) throw up.error;
-  const signed = await supabase.storage.from("media").createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
+  const signed = await supabase.storage
+    .from("media")
+    .createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
   if (signed.error) throw signed.error;
   return {
     url: signed.data.signedUrl,

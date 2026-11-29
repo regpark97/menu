@@ -85,7 +85,11 @@ export function ModifiersEditor({
             <select
               aria-label={`Tipo de escolha: ${group.group || "novo grupo"}`}
               value={group.selection_mode ?? "multiple"}
-              onChange={(event) => updateGroup(gi, { selection_mode: event.target.value === "single" ? "single" : "multiple" })}
+              onChange={(event) =>
+                updateGroup(gi, {
+                  selection_mode: event.target.value === "single" ? "single" : "multiple",
+                })
+              }
               className="h-9 rounded-md border border-input bg-background px-2 text-sm text-foreground"
             >
               <option value="single">Apenas uma opção</option>

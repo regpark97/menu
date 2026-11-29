@@ -4,7 +4,9 @@ import { Route as SuperAdminRoute } from "@/routes/_authenticated/super-admin";
 
 describe("Navegação do Super Admin", () => {
   it("mapeia section=tenants para a aba Clientes na rota", () => {
-    const validate = SuperAdminRoute.options.validateSearch as (search: Record<string, unknown>) => {
+    const validate = SuperAdminRoute.options.validateSearch as (
+      search: Record<string, unknown>,
+    ) => {
       section?: "tenants";
     };
     expect(validate({ section: "tenants" }).section).toBe("tenants");

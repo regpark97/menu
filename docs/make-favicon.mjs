@@ -13,14 +13,20 @@ const SIZE = 256; // favicon 256x256
 
 function paeth(a, b, c) {
   const p = a + b - c;
-  const pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
+  const pa = Math.abs(p - a),
+    pb = Math.abs(p - b),
+    pc = Math.abs(p - c);
   return pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
 }
 
 // Extrai e decodifica o PNG em {w,h,x,y, width, height, data:Uint8ClampedArray RGBA}
 function decodePng(buf) {
   let pos = 8;
-  let w = 0, h = 0, bitDepth = 0, colorType = 0, interlace = 0;
+  let w = 0,
+    h = 0,
+    bitDepth = 0,
+    colorType = 0,
+    interlace = 0;
   const idat = [];
   let palette = null;
   let trns = null;
@@ -29,8 +35,11 @@ function decodePng(buf) {
     const type = buf.toString("ascii", pos + 4, pos + 8);
     const data = buf.subarray(pos + 8, pos + 8 + len);
     if (type === "IHDR") {
-      w = data.readUInt32BE(0); h = data.readUInt32BE(4);
-      bitDepth = data[8]; colorType = data[9]; interlace = data[12];
+      w = data.readUInt32BE(0);
+      h = data.readUInt32BE(4);
+      bitDepth = data[8];
+      colorType = data[9];
+      interlace = data[12];
     } else if (type === "PLTE") palette = data;
     else if (type === "tRNS") trns = data;
     else if (type === "IDAT") idat.push(data);
@@ -56,12 +65,23 @@ function decodePng(buf) {
       const c = i >= bpp && yy > 0 ? pixels[rowStart - stride + i - bpp] : 0;
       let val;
       switch (filter) {
-        case 0: val = rawByte; break;
-        case 1: val = rawByte + a; break;
-        case 2: val = rawByte + b; break;
-        case 3: val = rawByte + ((a + b) >> 1); break;
-        case 4: val = rawByte + paeth(a, b, c); break;
-        default: throw new Error("filtro inválido " + filter);
+        case 0:
+          val = rawByte;
+          break;
+        case 1:
+          val = rawByte + a;
+          break;
+        case 2:
+          val = rawByte + b;
+          break;
+        case 3:
+          val = rawByte + ((a + b) >> 1);
+          break;
+        case 4:
+          val = rawByte + paeth(a, b, c);
+          break;
+        default:
+          throw new Error("filtro inválido " + filter);
       }
       pixels[rowStart + i] = val & 0xff;
     }
@@ -69,17 +89,35 @@ function decodePng(buf) {
   // Converte para RGBA
   const rgba = new Uint8ClampedArray(w * h * 4);
   for (let i = 0; i < w * h; i++) {
-    let r, g, b, al = 255;
-    if (colorType === 6) { r = pixels[i * 4]; g = pixels[i * 4 + 1]; b = pixels[i * 4 + 2]; al = pixels[i * 4 + 3]; }
-    else if (colorType === 2) { r = pixels[i * 3]; g = pixels[i * 3 + 1]; b = pixels[i * 3 + 2]; }
-    else if (colorType === 0) { r = g = b = pixels[i]; }
-    else if (colorType === 4) { r = g = b = pixels[i * 2]; al = pixels[i * 2 + 1]; }
-    else if (colorType === 3) {
+    let r,
+      g,
+      b,
+      al = 255;
+    if (colorType === 6) {
+      r = pixels[i * 4];
+      g = pixels[i * 4 + 1];
+      b = pixels[i * 4 + 2];
+      al = pixels[i * 4 + 3];
+    } else if (colorType === 2) {
+      r = pixels[i * 3];
+      g = pixels[i * 3 + 1];
+      b = pixels[i * 3 + 2];
+    } else if (colorType === 0) {
+      r = g = b = pixels[i];
+    } else if (colorType === 4) {
+      r = g = b = pixels[i * 2];
+      al = pixels[i * 2 + 1];
+    } else if (colorType === 3) {
       const idx = pixels[i];
-      r = palette[idx * 3]; g = palette[idx * 3 + 1]; b = palette[idx * 3 + 2];
+      r = palette[idx * 3];
+      g = palette[idx * 3 + 1];
+      b = palette[idx * 3 + 2];
       if (trns && idx < trns.length) al = trns[idx];
     }
-    rgba[i * 4] = r; rgba[i * 4 + 1] = g; rgba[i * 4 + 2] = b; rgba[i * 4 + 3] = al;
+    rgba[i * 4] = r;
+    rgba[i * 4 + 1] = g;
+    rgba[i * 4 + 2] = b;
+    rgba[i * 4 + 3] = al;
   }
   return { w, h, data: rgba };
 }
@@ -93,24 +131,36 @@ function encodePng(rgba, w, h) {
   }
   const comp = zlib.deflateSync(raw, { level: 9 });
   const chunk = (type, data) => {
-    const len = Buffer.alloc(4); len.writeUInt32BE(data.length, 0);
+    const len = Buffer.alloc(4);
+    len.writeUInt32BE(data.length, 0);
     const t = Buffer.from(type, "ascii");
     const crcBuf = Buffer.concat([t, data]);
-    const crc = Buffer.alloc(4); crc.writeUInt32BE(crc32(crcBuf) >>> 0, 0);
+    const crc = Buffer.alloc(4);
+    crc.writeUInt32BE(crc32(crcBuf) >>> 0, 0);
     return Buffer.concat([len, t, data, crc]);
   };
   const sig = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   const ihdr = Buffer.alloc(13);
-  ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4);
-  ihdr[8] = 8; ihdr[9] = 6; ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0;
-  return Buffer.concat([sig, chunk("IHDR", ihdr), chunk("IDAT", comp), chunk("IEND", Buffer.alloc(0))]);
+  ihdr.writeUInt32BE(w, 0);
+  ihdr.writeUInt32BE(h, 4);
+  ihdr[8] = 8;
+  ihdr[9] = 6;
+  ihdr[10] = 0;
+  ihdr[11] = 0;
+  ihdr[12] = 0;
+  return Buffer.concat([
+    sig,
+    chunk("IHDR", ihdr),
+    chunk("IDAT", comp),
+    chunk("IEND", Buffer.alloc(0)),
+  ]);
 }
 
 function crc32(buf) {
   let c = ~0;
   for (let i = 0; i < buf.length; i++) {
     c ^= buf[i];
-    for (let k = 0; k < 8; k++) c = (c & 1) ? (c >>> 1) ^ 0xedb88320 : c >>> 1;
+    for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xedb88320 : c >>> 1;
   }
   return ~c;
 }

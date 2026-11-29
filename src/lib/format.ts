@@ -42,7 +42,11 @@ export function resolveMedia(url: string | null | undefined) {
 }
 
 /** Estrutura de adicionais persistida no jsonb `products.modifiers`. */
-export type ModifierGroup = { group: string; selection_mode?: "single" | "multiple"; options: { name: string; price_cents: number }[] };
+export type ModifierGroup = {
+  group: string;
+  selection_mode?: "single" | "multiple";
+  options: { name: string; price_cents: number }[];
+};
 
 /** Normaliza o jsonb modifiers (unknown) para uma lista tipada e segura. */
 export function parseModifiers(raw: unknown): ModifierGroup[] {

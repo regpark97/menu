@@ -1,8 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
-  Smartphone, Zap, ShieldCheck, Wifi, Star, ChevronDown,
-  ImageIcon, Heart, BadgeCheck, Search, Sun, Moon, Pointer,
+  Smartphone,
+  Zap,
+  ShieldCheck,
+  Wifi,
+  Star,
+  ChevronDown,
+  ImageIcon,
+  Heart,
+  BadgeCheck,
+  Search,
+  Sun,
+  Moon,
+  Pointer,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { landingFeed, type LpDemoCard } from "@/lib/landing-demo";
@@ -40,24 +51,36 @@ export const Route = createFileRoute("/")({
 /* ── fallback do mockup se a API pública não responder ───────────── */
 const LP_FALLBACK_FEED: LpDemoCard[] = [
   {
-    cat: "tacos", label: "Taquería · La Cantina del Sol",
-    name: "Taco de Asada", desc: "Carne assada na brasa, cebola caramelizada e salsa verde",
-    price: "R$ 49", video: "/landing/videos/asada.mp4",
+    cat: "tacos",
+    label: "Taquería · La Cantina del Sol",
+    name: "Taco de Asada",
+    desc: "Carne assada na brasa, cebola caramelizada e salsa verde",
+    price: "R$ 49",
+    video: "/landing/videos/asada.mp4",
   },
   {
-    cat: "burritos", label: "Taquería · La Cantina del Sol",
-    name: "Burrito de Camarão", desc: "Camarão empanado, arroz chipotle e guacamole fresco",
-    price: "R$ 59", video: "/landing/videos/camarao.mp4",
+    cat: "burritos",
+    label: "Taquería · La Cantina del Sol",
+    name: "Burrito de Camarão",
+    desc: "Camarão empanado, arroz chipotle e guacamole fresco",
+    price: "R$ 59",
+    video: "/landing/videos/camarao.mp4",
   },
   {
-    cat: "tacos", label: "Taquería · La Cantina del Sol",
-    name: "Taco de Pescado", desc: "Peixe do dia em crosta de milho com maionese de limão",
-    price: "R$ 49", video: "/landing/videos/pescado.mp4",
+    cat: "tacos",
+    label: "Taquería · La Cantina del Sol",
+    name: "Taco de Pescado",
+    desc: "Peixe do dia em crosta de milho com maionese de limão",
+    price: "R$ 49",
+    video: "/landing/videos/pescado.mp4",
   },
   {
-    cat: "especialidades", label: "Taquería · La Cantina del Sol",
-    name: "Chimichanga", desc: "Tortilla dourada recheada, com molho de queijo e pico de gallo",
-    price: "R$ 29", video: "/landing/videos/chimichanga.mp4",
+    cat: "especialidades",
+    label: "Taquería · La Cantina del Sol",
+    name: "Chimichanga",
+    desc: "Tortilla dourada recheada, com molho de queijo e pico de gallo",
+    price: "R$ 29",
+    video: "/landing/videos/chimichanga.mp4",
   },
 ];
 
@@ -88,13 +111,20 @@ const THEME_KEY = "bupin-lp-theme";
 function useLpTheme() {
   const [theme, setTheme] = useState<"dark" | "light">(() => {
     if (typeof window === "undefined") return "dark";
-    try { return (localStorage.getItem(THEME_KEY) as "dark" | "light") || "dark"; }
-    catch { return "dark"; }
+    try {
+      return (localStorage.getItem(THEME_KEY) as "dark" | "light") || "dark";
+    } catch {
+      return "dark";
+    }
   });
   const rootRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (rootRef.current) rootRef.current.setAttribute("data-theme", theme);
-    try { localStorage.setItem(THEME_KEY, theme); } catch { /* modo privado */ }
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      /* modo privado */
+    }
   }, [theme]);
   return { theme, setTheme, rootRef };
 }
@@ -109,7 +139,7 @@ function useReveal() {
             io.unobserve(e.target);
           }
         }),
-      { threshold: 0.12 }
+      { threshold: 0.12 },
     );
     document.querySelectorAll(".bupin-lp .reveal").forEach((el) => io.observe(el));
     return () => io.disconnect();
@@ -119,8 +149,7 @@ function useReveal() {
 function useNavScroll() {
   const navRef = useRef<HTMLElement>(null);
   useEffect(() => {
-    const onScroll = () =>
-      navRef.current?.classList.toggle("scrolled", window.scrollY > 10);
+    const onScroll = () => navRef.current?.classList.toggle("scrolled", window.scrollY > 10);
     addEventListener("scroll", onScroll, { passive: true });
     return () => removeEventListener("scroll", onScroll);
   }, []);
@@ -143,7 +172,7 @@ function useBarsAnimation() {
           }
         });
       },
-      { threshold: 0.3 }
+      { threshold: 0.3 },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -170,8 +199,16 @@ function PhoneMockup() {
         .maybeSingle();
       if (!tenant) return;
       const [categories, products] = await Promise.all([
-        supabase.from("public_menu_children").select("*").eq("tenant_id", tenant.id).order("sort_order"),
-        supabase.from("public_menu_products").select("*").eq("tenant_id", tenant.id).order("sort_order"),
+        supabase
+          .from("public_menu_children")
+          .select("*")
+          .eq("tenant_id", tenant.id)
+          .order("sort_order"),
+        supabase
+          .from("public_menu_products")
+          .select("*")
+          .eq("tenant_id", tenant.id)
+          .order("sort_order"),
       ]);
       const next = landingFeed(categories.data ?? [], products.data ?? []);
       if (!active || next.length === 0) return;
@@ -250,7 +287,7 @@ function PhoneMockup() {
               video.pause();
             }
           }),
-        { threshold: 0.5, root: feed }
+        { threshold: 0.5, root: feed },
       );
       vio.observe(card);
       observers.push(vio);
@@ -315,12 +352,20 @@ function PhoneMockup() {
 
 /* ── formulário de leads (Supabase) ───────────────────────────── */
 type FormState = {
-  establishment: string; owner: string; phone: string; email: string; segment: string;
+  establishment: string;
+  owner: string;
+  phone: string;
+  email: string;
+  segment: string;
 };
 
 function LeadForm() {
   const [values, setValues] = useState<FormState>({
-    establishment: "", owner: "", phone: "", email: "", segment: "",
+    establishment: "",
+    owner: "",
+    phone: "",
+    email: "",
+    segment: "",
   });
   const [invalid, setInvalid] = useState<Partial<Record<keyof FormState, boolean>>>({});
   const [sending, setSending] = useState(false);
@@ -332,9 +377,10 @@ function LeadForm() {
   const maskPhone = (raw: string) => {
     let v = raw.replace(/\D/g, "").slice(0, 11);
     if (v.length > 6)
-      v = v.length === 11
-        ? `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`
-        : `(${v.slice(0, 2)}) ${v.slice(2, 6)}-${v.slice(6)}`;
+      v =
+        v.length === 11
+          ? `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`
+          : `(${v.slice(0, 2)}) ${v.slice(2, 6)}-${v.slice(6)}`;
     else if (v.length > 2) v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
     else if (v.length > 0) v = `(${v}`;
     return v;
@@ -373,12 +419,7 @@ function LeadForm() {
     }
   };
 
-  const field = (
-    k: keyof FormState,
-    label: string,
-    input: React.ReactNode,
-    err: string
-  ) => (
+  const field = (k: keyof FormState, label: string, input: React.ReactNode, err: string) => (
     <div className={`blp-field ${invalid[k] ? "invalid" : ""}`}>
       <label htmlFor={`blp-${k}`}>
         {label} <span>*</span>
@@ -413,32 +454,42 @@ function LeadForm() {
           "establishment",
           "Nome do estabelecimento",
           <input
-            id="blp-establishment" type="text" autoComplete="organization"
-            placeholder="Ex.: La Cantina del Sol" value={values.establishment}
+            id="blp-establishment"
+            type="text"
+            autoComplete="organization"
+            placeholder="Ex.: La Cantina del Sol"
+            value={values.establishment}
             onChange={(e) => set("establishment")(e.target.value)}
           />,
-          "Informe o nome do estabelecimento."
+          "Informe o nome do estabelecimento.",
         )}
         <div className="blp-frow">
           {field(
             "owner",
             "Nome do proprietário",
             <input
-              id="blp-owner" type="text" autoComplete="name"
-              placeholder="Seu nome completo" value={values.owner}
+              id="blp-owner"
+              type="text"
+              autoComplete="name"
+              placeholder="Seu nome completo"
+              value={values.owner}
               onChange={(e) => set("owner")(e.target.value)}
             />,
-            "Informe o nome do proprietário."
+            "Informe o nome do proprietário.",
           )}
           {field(
             "phone",
             "Telefone / WhatsApp",
             <input
-              id="blp-phone" type="tel" inputMode="tel" autoComplete="tel"
-              placeholder="(11) 99999-9999" value={values.phone}
+              id="blp-phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              placeholder="(11) 99999-9999"
+              value={values.phone}
               onChange={(e) => set("phone")(maskPhone(e.target.value))}
             />,
-            "Informe um telefone válido."
+            "Informe um telefone válido.",
           )}
         </div>
         <div className="blp-frow">
@@ -446,31 +497,40 @@ function LeadForm() {
             "email",
             "E-mail",
             <input
-              id="blp-email" type="email" inputMode="email" autoComplete="email"
-              placeholder="voce@seunegocio.com.br" value={values.email}
+              id="blp-email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              placeholder="voce@seunegocio.com.br"
+              value={values.email}
               onChange={(e) => set("email")(e.target.value)}
             />,
-            "Informe um e-mail válido."
+            "Informe um e-mail válido.",
           )}
           {field(
             "segment",
             "Segmento do estabelecimento",
             <select
-              id="blp-segment" value={values.segment}
+              id="blp-segment"
+              value={values.segment}
               onChange={(e) => set("segment")(e.target.value)}
               className={invalid.segment ? "invalid" : ""}
             >
               {SEGMENTS.map(([v, l]) => (
-                <option key={v} value={v} disabled={!v}>{l}</option>
+                <option key={v} value={v} disabled={!v}>
+                  {l}
+                </option>
               ))}
             </select>,
-            "Selecione o segmento."
+            "Selecione o segmento.",
           )}
         </div>
         <button type="submit" className="blp-btn blp-btn-primary" disabled={sending}>
           {sending ? "Enviando…" : "Enviar e agendar demonstração"}
         </button>
-        {error && <p style={{ color: "#d99a8a", fontSize: 13, textAlign: "center", margin: 0 }}>{error}</p>}
+        {error && (
+          <p style={{ color: "#d99a8a", fontSize: 13, textAlign: "center", margin: 0 }}>{error}</p>
+        )}
       </div>
       <p className="blp-form-fine">Seus dados são usados apenas para este contato. Sem spam.</p>
     </form>
@@ -501,7 +561,9 @@ function Landing() {
             <a href="#faq">FAQ</a>
           </nav>
           <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-            <Link to="/auth" className="blp-btn blp-btn-link">Entrar</Link>
+            <Link to="/auth" className="blp-btn blp-btn-link">
+              Entrar
+            </Link>
             <button
               className="blp-theme-toggle"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -510,7 +572,9 @@ function Landing() {
             >
               {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
             </button>
-            <a href="#contato" className="blp-btn blp-btn-primary">Quero o Bupin</a>
+            <a href="#contato" className="blp-btn blp-btn-primary">
+              Quero o Bupin
+            </a>
           </div>
         </div>
       </header>
@@ -541,9 +605,15 @@ function Landing() {
               </a>
             </div>
             <div className="blp-hero-facts">
-              <span><Smartphone size={15} /> Funciona no navegador</span>
-              <span><Zap size={15} /> Ativa em segundos</span>
-              <span><ShieldCheck size={15} /> Marca do seu restaurante</span>
+              <span>
+                <Smartphone size={15} /> Funciona no navegador
+              </span>
+              <span>
+                <Zap size={15} /> Ativa em segundos
+              </span>
+              <span>
+                <ShieldCheck size={15} /> Marca do seu restaurante
+              </span>
             </div>
           </div>
           <PhoneMockup />
@@ -553,14 +623,14 @@ function Landing() {
         <div className="blp-marquee" aria-hidden="true">
           <div className="blp-marquee-track">
             <span>
-              NFC na mesa <i>◆</i> Wi-Fi em 1 toque <i>◆</i> Google Reviews <i>◆</i> Sem app <i>◆</i>{" "}
-              Cardápio vertical <i>◆</i> Tempo de atenção por prato <i>◆</i> Esgotado em 1 clique <i>◆</i>{" "}
-              Tags reutilizáveis <i>◆</i>
+              NFC na mesa <i>◆</i> Wi-Fi em 1 toque <i>◆</i> Google Reviews <i>◆</i> Sem app{" "}
+              <i>◆</i> Cardápio vertical <i>◆</i> Tempo de atenção por prato <i>◆</i> Esgotado em 1
+              clique <i>◆</i> Tags reutilizáveis <i>◆</i>
             </span>
             <span>
-              NFC na mesa <i>◆</i> Wi-Fi em 1 toque <i>◆</i> Google Reviews <i>◆</i> Sem app <i>◆</i>{" "}
-              Cardápio vertical <i>◆</i> Tempo de atenção por prato <i>◆</i> Esgotado em 1 clique <i>◆</i>{" "}
-              Tags reutilizáveis <i>◆</i>
+              NFC na mesa <i>◆</i> Wi-Fi em 1 toque <i>◆</i> Google Reviews <i>◆</i> Sem app{" "}
+              <i>◆</i> Cardápio vertical <i>◆</i> Tempo de atenção por prato <i>◆</i> Esgotado em 1
+              clique <i>◆</i> Tags reutilizáveis <i>◆</i>
             </span>
           </div>
         </div>
@@ -579,9 +649,24 @@ function Landing() {
           </div>
           <div className="blp-steps">
             {[
-              ["1", "~2 segundos", "Toque na mesa", "O cliente encosta o celular na tag NFC (ou escaneia o QR). O cardápio abre direto no navegador, já identificado com a mesa em que ele está."],
-              ["2", "Feed vertical", "Role os pratos", "Cada prato ocupa a tela inteira, com foto grande, preço e personalização. A navegação é a mesma que o cliente já conhece dos reels."],
-              ["3", "No seu painel", "Veja o que importou", "Views, tempo de atenção, favoritos e personalizações por prato chegam organizados no seu painel — para decidir destaque, cardápio e margem."],
+              [
+                "1",
+                "~2 segundos",
+                "Toque na mesa",
+                "O cliente encosta o celular na tag NFC (ou escaneia o QR). O cardápio abre direto no navegador, já identificado com a mesa em que ele está.",
+              ],
+              [
+                "2",
+                "Feed vertical",
+                "Role os pratos",
+                "Cada prato ocupa a tela inteira, com foto grande, preço e personalização. A navegação é a mesma que o cliente já conhece dos reels.",
+              ],
+              [
+                "3",
+                "No seu painel",
+                "Veja o que importou",
+                "Views, tempo de atenção, favoritos e personalizações por prato chegam organizados no seu painel — para decidir destaque, cardápio e margem.",
+              ],
             ].map(([num, tag, title, text]) => (
               <div className="blp-step reveal" key={num}>
                 <span className="num">{num}</span>
@@ -607,33 +692,60 @@ function Landing() {
           </div>
           <div className="blp-bento">
             <div className="blp-b-item tall reveal">
-              <div className="blp-b-icon"><ImageIcon size={20} /></div>
+              <div className="blp-b-icon">
+                <ImageIcon size={20} />
+              </div>
               <h3>Customer Hub com a sua marca</h3>
-              <p>Fundo, logo e frase do seu estabelecimento. O cliente chega num hub elegante, não numa página genérica.</p>
+              <p>
+                Fundo, logo e frase do seu estabelecimento. O cliente chega num hub elegante, não
+                numa página genérica.
+              </p>
               <div className="blp-mini-phone">
-                <div className="blp-mini-hub-row"><span className="logo-sm">LA CANTINA DEL SOL</span></div>
+                <div className="blp-mini-hub-row">
+                  <span className="logo-sm">LA CANTINA DEL SOL</span>
+                </div>
                 <span className="blp-mini-btn solid">Explorar cardápio →</span>
                 <span className="blp-mini-btn glass">Avaliar no Google ↗</span>
                 <span className="blp-mini-btn glass">Conectar ao Wi-Fi ›</span>
               </div>
             </div>
             <div className="blp-b-item reveal">
-              <div className="blp-b-icon"><Wifi size={20} /></div>
+              <div className="blp-b-icon">
+                <Wifi size={20} />
+              </div>
               <h3>Wi-Fi sem pedir a senha</h3>
               <p>Um toque abre rede e senha prontos para copiar. Ninguém mais digita errado.</p>
-              <div className="blp-mini"><span className="hl">Copiar senha em 1 toque</span></div>
+              <div className="blp-mini">
+                <span className="hl">Copiar senha em 1 toque</span>
+              </div>
             </div>
             <div className="blp-b-item reveal">
-              <div className="blp-b-icon"><Star size={20} /></div>
+              <div className="blp-b-icon">
+                <Star size={20} />
+              </div>
               <h3>Google Reviews a um passo</h3>
-              <p>O botão leva direto para a sua página de avaliações — no momento em que o cliente está mais satisfeito.</p>
-              <div className="blp-mini"><span className="hl">Momento certo = mais reviews</span></div>
+              <p>
+                O botão leva direto para a sua página de avaliações — no momento em que o cliente
+                está mais satisfeito.
+              </p>
+              <div className="blp-mini">
+                <span className="hl">Momento certo = mais reviews</span>
+              </div>
             </div>
             <div className="blp-b-item wide reveal">
-              <div className="blp-b-icon"><ChevronDown size={20} /></div>
+              <div className="blp-b-icon">
+                <ChevronDown size={20} />
+              </div>
               <h3>Implementação sob medida, sem letra miúda</h3>
-              <p>A taxa de implementação varia conforme o tamanho do cardápio, a quantidade de tags NFC e os ajustes de marca — você sabe exatamente o que está pagando antes de fechar.</p>
-              <div className="blp-mini"><span>Setup guiado</span><span>Tags NFC vinculadas à sua operação</span><span className="hl">Sem surpresa no orçamento</span></div>
+              <p>
+                A taxa de implementação varia conforme o tamanho do cardápio, a quantidade de tags
+                NFC e os ajustes de marca — você sabe exatamente o que está pagando antes de fechar.
+              </p>
+              <div className="blp-mini">
+                <span>Setup guiado</span>
+                <span>Tags NFC vinculadas à sua operação</span>
+                <span className="hl">Sem surpresa no orçamento</span>
+              </div>
             </div>
           </div>
         </section>
@@ -657,14 +769,28 @@ function Landing() {
                 <small>Últimos 15 dias · estabelecimento demonstrativo</small>
               </div>
               <div className="blp-filters">
-                <span>7d</span><span className="on">15d</span><span>30d</span>
+                <span>7d</span>
+                <span className="on">15d</span>
+                <span>30d</span>
               </div>
             </div>
             <div className="blp-stats">
-              <div className="blp-stat hi"><div className="v">412</div><div className="k">Sessões abertas</div></div>
-              <div className="blp-stat"><div className="v">2.140</div><div className="k">Views de pratos</div></div>
-              <div className="blp-stat"><div className="v">87</div><div className="k">Cliques no Google</div></div>
-              <div className="blp-stat"><div className="v">153</div><div className="k">Aberturas de Wi-Fi</div></div>
+              <div className="blp-stat hi">
+                <div className="v">412</div>
+                <div className="k">Sessões abertas</div>
+              </div>
+              <div className="blp-stat">
+                <div className="v">2.140</div>
+                <div className="k">Views de pratos</div>
+              </div>
+              <div className="blp-stat">
+                <div className="v">87</div>
+                <div className="k">Cliques no Google</div>
+              </div>
+              <div className="blp-stat">
+                <div className="v">153</div>
+                <div className="k">Aberturas de Wi-Fi</div>
+              </div>
             </div>
             <div className="blp-bars" ref={barsRef}>
               {[
@@ -700,9 +826,12 @@ function Landing() {
           </div>
           <div className="blp-price-card reveal">
             <div className="plan">BUPIN Completo</div>
-            <div className="amount">R$ 297<small>/mês</small></div>
+            <div className="amount">
+              R$ 297<small>/mês</small>
+            </div>
             <div className="impl">
-              + taxa de implementação sob medida (variável conforme cardápio, nº de tags e personalização)
+              + taxa de implementação sob medida (variável conforme cardápio, nº de tags e
+              personalização)
             </div>
             <ul>
               {[
@@ -713,13 +842,17 @@ function Landing() {
                 "Tags NFC configuráveis e reutilizáveis",
                 "Upload de fotos com curadoria de qualidade",
               ].map((f) => (
-                <li key={f}><BadgeCheck size={15} /> {f}</li>
+                <li key={f}>
+                  <BadgeCheck size={15} /> {f}
+                </li>
               ))}
             </ul>
             <a href="#contato" className="blp-btn blp-btn-primary">
               Quero o BUPIN no meu negócio
             </a>
-            <p className="fine">Valores em reais. A implementação é orçada antes de fechar — você aprova tudo antes.</p>
+            <p className="fine">
+              Valores em reais. A implementação é orçada antes de fechar — você aprova tudo antes.
+            </p>
           </div>
         </section>
 
@@ -733,13 +866,41 @@ function Landing() {
           </div>
           <div className="blp-faq">
             {[
-              ["O cliente precisa baixar algum app?", "Não. Tudo abre no navegador com o toque no NFC ou o scan do QR. Sem download, sem cadastro, sem atrito.", true],
-              ["E se o cliente não tiver NFC no celular?", "Cada mesa também tem um QR Code de fallback. Os dois caminhos chegam no mesmo lugar — inclusive em mesas diferentes.", false],
-              ["Como funciona a troca de cardápio no dia a dia?", "Pelo painel: preço, descrição e disponibilidade você edita sozinho em segundos, direto do celular. Esgotou um prato? Um toque e ele sai do feed na hora.", false],
-              ["As fotos que eu enviar vão direto pro ar?", "Suas novas fotos passam por uma curadoria rápida de enquadramento e qualidade antes de substituir as atuais — para o feed nunca perder o padrão visual. O cardápio continua no ar com a foto antiga até a nova ser aprovada.", false],
-              ["O que exatamente é medido? É invasivo?", "Medimos sinais de navegação anônimos: views por prato, tempo de atenção, troca de categoria, favoritos e personalizações. Não há identificação individual do cliente — é comportamento agregado, não perfil pessoal.", false],
-              ["As tags NFC são minhas? E se eu mudar de cardápio ou de mesa?", "As tags são reconfiguráveis: cada uma aponta dinamicamente para a mesa e o estabelecimento definidos no painel. Mudou o layout da sala? Revincula a tag — sem regravar nada.", false],
-              ["Serve só para restaurante?", "O formato nasceu em restaurantes e cafés, mas funciona para qualquer cardápio visual: bares, hamburguerias, sorveterias, food trucks. Se o seu produto é bonito, ele merece tela inteira.", false],
+              [
+                "O cliente precisa baixar algum app?",
+                "Não. Tudo abre no navegador com o toque no NFC ou o scan do QR. Sem download, sem cadastro, sem atrito.",
+                true,
+              ],
+              [
+                "E se o cliente não tiver NFC no celular?",
+                "Cada mesa também tem um QR Code de fallback. Os dois caminhos chegam no mesmo lugar — inclusive em mesas diferentes.",
+                false,
+              ],
+              [
+                "Como funciona a troca de cardápio no dia a dia?",
+                "Pelo painel: preço, descrição e disponibilidade você edita sozinho em segundos, direto do celular. Esgotou um prato? Um toque e ele sai do feed na hora.",
+                false,
+              ],
+              [
+                "As fotos que eu enviar vão direto pro ar?",
+                "Suas novas fotos passam por uma curadoria rápida de enquadramento e qualidade antes de substituir as atuais — para o feed nunca perder o padrão visual. O cardápio continua no ar com a foto antiga até a nova ser aprovada.",
+                false,
+              ],
+              [
+                "O que exatamente é medido? É invasivo?",
+                "Medimos sinais de navegação anônimos: views por prato, tempo de atenção, troca de categoria, favoritos e personalizações. Não há identificação individual do cliente — é comportamento agregado, não perfil pessoal.",
+                false,
+              ],
+              [
+                "As tags NFC são minhas? E se eu mudar de cardápio ou de mesa?",
+                "As tags são reconfiguráveis: cada uma aponta dinamicamente para a mesa e o estabelecimento definidos no painel. Mudou o layout da sala? Revincula a tag — sem regravar nada.",
+                false,
+              ],
+              [
+                "Serve só para restaurante?",
+                "O formato nasceu em restaurantes e cafés, mas funciona para qualquer cardápio visual: bares, hamburguerias, sorveterias, food trucks. Se o seu produto é bonito, ele merece tela inteira.",
+                false,
+              ],
             ].map(([q, a, open]) => (
               <details key={q as string} open={!!open}>
                 <summary>{q}</summary>

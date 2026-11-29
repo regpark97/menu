@@ -790,7 +790,9 @@ function ProductRow({
   const [price, setPrice] = useState(product.price_cents);
   const [desc, setDesc] = useState(product.description ?? "");
   const [mods, setMods] = useState<ModifierGroup[]>(() => parseModifiers(product.modifiers));
-  const [dietaryTags, setDietaryTags] = useState<DietaryTag[]>(() => parseDietaryTags(product.dietary_tags));
+  const [dietaryTags, setDietaryTags] = useState<DietaryTag[]>(() =>
+    parseDietaryTags(product.dietary_tags),
+  );
   useEffect(() => {
     setDietaryTags(parseDietaryTags(product.dietary_tags));
   }, [product.dietary_tags]);

@@ -40,7 +40,9 @@ describe("Adicionar prato", () => {
     expect(categorySelect.compareDocumentPosition(nameInput)).toBe(
       Node.DOCUMENT_POSITION_FOLLOWING,
     );
-    expect(nameInput.compareDocumentPosition(priceInput) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(
+      nameInput.compareDocumentPosition(priceInput) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     expect(categorySelect).toHaveFocus();
   });
 });
