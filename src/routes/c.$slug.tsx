@@ -141,31 +141,33 @@ function CustomerContent() {
 
   return (
     <MenuContentProvider categories={data.categories} products={data.products}>
-      <LanguageSelector locale={locale} onChange={setLocale} />
-      {screen === "hub" ? (
-        <Hub
-          tenant={data.tenant}
-          table={t}
-          onExplore={() =>
-            needsMenuGate(data.tenant.menu_gate_enabled, data.tenant.id)
-              ? setScreen("gate")
-              : setScreen("feed")
-          }
-        />
-      ) : screen === "gate" ? (
-        <MenuGate
-          tenant={data.tenant}
-          onBack={() => setScreen("hub")}
-          onUnlock={() => setScreen("feed")}
-        />
-      ) : (
-        <Feed
-          categories={data.categories}
-          products={data.products}
-          onBack={() => setScreen("hub")}
-        />
-      )}
-      <WaiterButton tenantId={data.tenant.id} table={t ?? undefined} />
+      <div className={data.tenant.slug === "cozinha-com-memoria" ? "menu-theme-moinho" : undefined}>
+        <LanguageSelector locale={locale} onChange={setLocale} />
+        {screen === "hub" ? (
+          <Hub
+            tenant={data.tenant}
+            table={t}
+            onExplore={() =>
+              needsMenuGate(data.tenant.menu_gate_enabled, data.tenant.id)
+                ? setScreen("gate")
+                : setScreen("feed")
+            }
+          />
+        ) : screen === "gate" ? (
+          <MenuGate
+            tenant={data.tenant}
+            onBack={() => setScreen("hub")}
+            onUnlock={() => setScreen("feed")}
+          />
+        ) : (
+          <Feed
+            categories={data.categories}
+            products={data.products}
+            onBack={() => setScreen("hub")}
+          />
+        )}
+        <WaiterButton tenantId={data.tenant.id} table={t ?? undefined} />
+      </div>
     </MenuContentProvider>
   );
 }
@@ -231,7 +233,7 @@ function Hub({
         >
           {tenant.logo_url &&
             (tenant.slug === "cozinha-com-memoria" ? (
-              <div className="h-24 w-24 overflow-hidden rounded-full bg-white">
+              <div className="menu-brand-logo h-24 w-24 overflow-hidden rounded-full bg-white">
                 <img
                   src={tenant.logo_url}
                   alt={tenant.name}
@@ -613,7 +615,10 @@ function ProductCard({
   );
   const [photoIdx, setPhotoIdx] = useState(0);
   return (
-    <section ref={ref} className="relative h-dvh w-full snap-start snap-always overflow-hidden">
+    <section
+      ref={ref}
+      className="menu-product-card relative h-dvh w-full snap-start snap-always overflow-hidden"
+    >
       {photos.length > 0 && (
         <div
           className="no-scrollbar absolute inset-0 flex snap-x snap-mandatory overflow-x-scroll"
@@ -651,7 +656,7 @@ function ProductCard({
       )}
       <div className="absolute inset-0 bg-card-scrim" />
       <div className="absolute inset-x-0 bottom-0 flex items-end gap-4 px-5 pb-10">
-        <div className="min-w-0 flex-1">
+        <div className="menu-product-details min-w-0 flex-1">
           {product.is_featured && (
             <span className="text-[10px] uppercase tracking-[0.3em] text-gold">
               {t("featured")}

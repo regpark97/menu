@@ -169,6 +169,87 @@
   --gradient-card: linear-gradient(180deg, transparent 40%, oklch(0.15 0.015 45 / 95%) 100%);
 }
 
+/* Identidade do Moinho: independente do tema claro/escuro do restante do Bupin.
+   Superfícies opacas nos controles preservam o contraste sobre qualquer foto. */
+.menu-theme-moinho {
+  --background: #fffdf8;
+  --foreground: #17365e;
+  --card: #fffdf8;
+  --card-foreground: #17365e;
+  --popover: #fffdf8;
+  --popover-foreground: #17365e;
+  --primary: #e3b25c;
+  --primary-foreground: #17365e;
+  --secondary: #edf2f8;
+  --secondary-foreground: #17365e;
+  --muted: #edf2f8;
+  --muted-foreground: #465c79;
+  --accent: #fff0d2;
+  --accent-foreground: #17365e;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --success: #176b43;
+  --success-foreground: #ffffff;
+  --warning: #895714;
+  --gold: #895714;
+  --glass: #fffdf8;
+  --glass-border: #17365e59;
+  --border: #17365e40;
+  --input: #17365e70;
+  --ring: #17365e;
+  --scrim: #102747e6;
+  --photo-foreground: #ffffff;
+  --photo-muted-foreground: #edf2f9;
+  --gradient-hero: linear-gradient(180deg, #fffdf80f 0%, #fffdf80f 27%, #fffdf8f0 43%, #fffdf8 72%);
+  --gradient-top: linear-gradient(180deg, #102747e6 0%, #10274780 65%, transparent 100%);
+  --gradient-card: linear-gradient(180deg, transparent 35%, #10274766 60%, #102747f2 100%);
+  color: var(--foreground);
+  background: var(--background);
+  color-scheme: light;
+}
+
+.menu-theme-moinho .menu-product-card {
+  background: #17365e;
+}
+
+.menu-theme-moinho .menu-brand-logo {
+  border: 2px solid #e3b25c;
+}
+
+.menu-theme-moinho .menu-product-details {
+  padding: 1.25rem;
+  border: 1px solid #ffffff33;
+  border-radius: 1.5rem;
+  background: #102747f5;
+}
+
+.menu-theme-moinho .menu-product-details > .text-gold {
+  color: #f3c66d;
+}
+
+@media (max-width: 480px) {
+  .menu-theme-moinho .menu-product-details {
+    padding: 1rem;
+  }
+
+  .menu-theme-moinho .menu-product-details h2 {
+    font-size: clamp(1.5rem, 7.4vw, 1.875rem);
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+  }
+}
+
+.menu-theme-moinho [aria-pressed="true"] .bg-gold {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.menu-theme-moinho :where(button, a, input):focus-visible {
+  outline: 3px solid #17365e;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fffdf8;
+}
+
 @keyframes waiter-pulse {
   0%,
   100% {
