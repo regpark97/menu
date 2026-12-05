@@ -163,6 +163,7 @@ function CustomerContent() {
           <Feed
             categories={data.categories}
             products={data.products}
+            compactDetails={data.tenant.slug === "cozinha-com-memoria"}
             onBack={() => setScreen("hub")}
           />
         )}
@@ -360,10 +361,12 @@ function Sheet({
 export function Feed({
   categories,
   products,
+  compactDetails = false,
   onBack,
 }: {
   categories: Category[];
   products: Product[];
+  compactDetails?: boolean;
   onBack: () => void;
 }) {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -474,6 +477,7 @@ export function Feed({
           <ProductCard
             key={p.id}
             product={p}
+            compactDetails={compactDetails}
             fav={favs.has(p.id)}
             onFocus={() => onFocus(p, i)}
             onFav={() => {
@@ -542,12 +546,14 @@ function MenuVideo({ src, label }: { src: string; label: string }) {
 
 function ProductCard({
   product,
+  compactDetails,
   fav,
   onFav,
   onCustomize,
   onFocus,
 }: {
   product: Product;
+  compactDetails: boolean;
   fav: boolean;
   onFav: () => void;
   onCustomize: () => void;
@@ -667,11 +673,13 @@ function ProductCard({
           </h2>
           <ProductDietaryBadges tags={product.dietary_tags} locale={locale} />
           {product.description && (
-            <p className="mt-3 text-sm leading-relaxed text-[color:var(--photo-muted-foreground)]">
-              {text(product.description)}
-            </p>
+            <ProductDescription
+              id={`product-description-${product.id}`}
+              description={text(product.description)}
+              compact={compactDetails}
+            />
           )}
-          <div className="mt-5 flex flex-wrap items-center gap-2">
+          <div className="menu-product-actions mt-5 flex flex-wrap items-center gap-2">
             <span className="glass rounded-full px-4 py-2 text-sm font-semibold">
               {moneyText(product.price_cents, locale)}
             </span>
@@ -696,6 +704,62 @@ function ProductCard({
         </button>
       </div>
     </section>
+  );
+}
+
+function ProductDescription({
+  id,
+  description,
+  compact,
+}: {
+  id: string;
+  description: string;
+  compact: boolean;
+}) {
+  const { t } = useMenuLanguage();
+  const paragraph = useRef<HTMLParagraphElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [canExpand, setCanExpand] = useState(false);
+
+  useEffect(() => {
+    const element = paragraph.current;
+    if (!compact || expanded || !element) return;
+    let active = true;
+    const measure = () => {
+      if (active) setCanExpand(element.scrollHeight > element.clientHeight + 1);
+    };
+    measure();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    observer?.observe(element);
+    window.addEventListener("resize", measure);
+    void document.fonts?.ready.then(measure);
+    return () => {
+      active = false;
+      observer?.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [description, compact, expanded]);
+
+  return (
+    <div className="menu-product-description mt-3">
+      <p
+        ref={paragraph}
+        id={id}
+        className={`text-sm leading-relaxed text-[color:var(--photo-muted-foreground)] ${compact && !expanded ? "line-clamp-2" : ""}`}
+      >
+        {description}
+      </p>
+      {compact && canExpand && (
+        <button
+          aria-expanded={expanded}
+          aria-controls={id}
+          onClick={() => setExpanded((value) => !value)}
+          className="mt-1 min-h-6 text-xs font-semibold text-[#f3c66d] underline underline-offset-4"
+        >
+          {t(expanded ? "readLess" : "readMore")}
+        </button>
+      )}
+    </div>
   );
 }
 

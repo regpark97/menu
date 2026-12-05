@@ -14,6 +14,24 @@ export const LANGUAGE_OPTIONS: { locale: MenuLocale; flag: string; name: string 
 type Messages = readonly [string, string, string, string, string, string, string];
 
 export const UI_MESSAGES = {
+  readMore: [
+    "Ler mais",
+    "Read more",
+    "Lire la suite",
+    "Leggi di più",
+    "Leer más",
+    "Подробнее",
+    "展开",
+  ],
+  readLess: [
+    "Recolher",
+    "Show less",
+    "Réduire",
+    "Mostra meno",
+    "Mostrar menos",
+    "Свернуть",
+    "收起",
+  ],
   menuLoadError: [
     "Não foi possível carregar o cardápio. Tente novamente.",
     "Could not load the menu. Please try again.",
