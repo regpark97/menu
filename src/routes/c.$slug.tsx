@@ -655,10 +655,12 @@ function ProductCard({
               {t("featured")}
             </span>
           )}
-          <h2 className="mt-1 text-4xl leading-[1.05]">{text(product.name)}</h2>
+          <h2 className="mt-1 text-4xl leading-[1.05] text-[color:var(--photo-foreground)]">
+            {text(product.name)}
+          </h2>
           <ProductDietaryBadges tags={product.dietary_tags} locale={locale} />
           {product.description && (
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-3 text-sm leading-relaxed text-[color:var(--photo-muted-foreground)]">
               {text(product.description)}
             </p>
           )}
