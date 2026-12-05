@@ -227,9 +227,18 @@ function Hub({
           </div>
         )}
         <div className="flex flex-1 flex-col items-center justify-center text-center">
-          {tenant.logo_url && (
-            <img src={tenant.logo_url} alt={tenant.name} className="h-24 w-24 object-contain" />
-          )}
+          {tenant.logo_url &&
+            (tenant.slug === "cozinha-com-memoria" ? (
+              <div className="h-24 w-24 overflow-hidden rounded-full bg-white">
+                <img
+                  src={tenant.logo_url}
+                  alt={tenant.name}
+                  className="h-full w-full scale-105 object-cover"
+                />
+              </div>
+            ) : (
+              <img src={tenant.logo_url} alt={tenant.name} className="h-24 w-24 object-contain" />
+            ))}
           <h1 className="mt-4 text-5xl leading-none">{tenant.name}</h1>
           {tenant.tagline && (
             <p className="mt-4 max-w-xs text-sm text-muted-foreground">{tenant.tagline}</p>
