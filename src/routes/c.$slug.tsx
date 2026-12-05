@@ -226,7 +226,9 @@ function Hub({
             {t("table", table)}
           </div>
         )}
-        <div className="flex flex-1 flex-col items-center justify-center text-center">
+        <div
+          className={`flex flex-1 flex-col items-center justify-center text-center ${tenant.slug === "cozinha-com-memoria" ? "pt-[12dvh]" : ""}`}
+        >
           {tenant.logo_url &&
             (tenant.slug === "cozinha-com-memoria" ? (
               <div className="h-24 w-24 overflow-hidden rounded-full bg-white">
